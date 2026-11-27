@@ -274,6 +274,11 @@
   .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem}
   .check input{margin-top:5px;accent-color:var(--terracota)}
   form .btn{width:100%;justify-content:center;font-size:1.05rem;padding:18px}
+  .form-ok{background:var(--crema);border-radius:28px;padding:48px 34px;box-shadow:var(--sombra);text-align:center}
+  .form-ok .ok-ico{width:64px;height:64px;border-radius:50%;background:var(--terracota);color:var(--blanco);font-size:1.8rem;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+  .form-ok h3{font-size:1.8rem;margin-bottom:10px}
+  .form-ok p{color:var(--texto-suave)}
+  .form-ok .mano{margin-top:14px}
   .form-nota{text-align:center;font-size:.85rem;color:var(--texto-suave);margin-top:14px}
 
   /* FOOTER */
@@ -695,18 +700,9 @@
         <span class="mano">esta vez sí ✦</span>
       </div>
 
-      <!-- ===========================================================
-           CONEXIÓN CON BREVO
-           1. En Brevo crea una lista nueva: "Leads servicios".
-           2. Crea estos atributos de contacto (Contactos > Ajustes > Atributos), tipo texto:
-              NOMBRE, TELEFONO, PACK, OBSTACULO, HORARIO, INVERTIR
-           3. Crea un formulario en Brevo que use esa lista y esos campos.
-           4. Copia la URL del "action" del formulario de Brevo
-              (empieza por https://....sibforms.com/serve/...) y pégala abajo
-              en lugar de PEGA_AQUI_LA_URL_DE_BREVO.
-           Los "name" de cada campo tienen que coincidir con los atributos de Brevo.
-           =========================================================== -->
-      <form method="POST" action="PEGA_AQUI_LA_URL_DE_BREVO" class="revela">
+      <!-- Formulario conectado a Brevo (lista "Leads servicios"). Se envía en segundo plano a un iframe oculto. -->
+      <iframe name="brevo_envio" id="brevo_envio" title="Envío del formulario" style="display:none" aria-hidden="true"></iframe>
+      <form id="form-contacto" method="POST" action="https://9b90e017.sibforms.com/serve/MUIFAHZF3AOJBa8ZsnIh5T5IOflvx5ON_I3sOHPp9rRyKsXDEtOWYQqrFi_w6JQcc-aMUbHFm4BJFtNXC8kjWj4X3FNx3PucsITwPuGlRngMHg_CAUyun-FizVYTTubeC3M9KSTPRO80k5syzVZevct4-kFf4YKj-aFCnz4fJaOPqD54W45j4a26RDN5aePEa5nZC9-bAxZYTdyRyA==" target="brevo_envio" class="revela">
         <div class="campo">
           <label for="nombre">Nombre</label>
           <input type="text" id="nombre" name="NOMBRE" required autocomplete="given-name">
@@ -752,13 +748,22 @@
         </div>
         <div class="campo">
           <label class="check">
-            <input type="checkbox" name="PRIVACIDAD" value="Acepto" required>
+            <input type="checkbox" id="privacidad" required>
             <span>He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>. Usaré tus datos solo para llamarte y contarte los packs.</span>
           </label>
         </div>
-        <button type="submit" class="btn">Quiero que me llames <span class="flecha">→</span></button>
+        <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+        <input type="hidden" name="locale" value="es">
+        <input type="hidden" name="html_type" value="simple">
+        <button type="submit" class="btn" id="btn-enviar">Quiero que me llames <span class="flecha">→</span></button>
         <p class="form-nota">Te llamo yo. Sin compromiso y sin spam.</p>
       </form>
+      <div id="form-ok" class="form-ok" hidden>
+        <div class="ok-ico" aria-hidden="true">✓</div>
+        <h3>¡Recibido!</h3>
+        <p>Gracias por escribirme. Te llamo en el horario que me has dicho para que hablemos con calma.</p>
+        <p class="mano">esta vez sí ✦</p>
+      </div>
     </div>
   </div>
 </section>
@@ -818,6 +823,23 @@
       i = (i + 1) % msgs.length;
       msgs[i].classList.add('activo');
     }, 3500);
+  })();
+
+  // Envío del formulario a Brevo y mensaje de confirmación
+  (function(){
+    var form = document.getElementById('form-contacto');
+    var ok = document.getElementById('form-ok');
+    var btn = document.getElementById('btn-enviar');
+    if (!form || !ok) return;
+    form.addEventListener('submit', function(){
+      btn.disabled = true;
+      btn.firstChild.textContent = 'Enviando… ';
+      setTimeout(function(){
+        form.hidden = true;
+        ok.hidden = false;
+        ok.scrollIntoView({behavior:'smooth', block:'center'});
+      }, 1200);
+    });
   })();
 </script>
 </body>
