@@ -97,8 +97,8 @@
   .hero::before{width:520px;height:520px;background:radial-gradient(circle,var(--melocoton-suave) 0%,transparent 70%);top:-120px;right:-120px}
   .hero::after{width:420px;height:420px;background:radial-gradient(circle,var(--salvia-suave) 0%,transparent 70%);bottom:-160px;left:-140px}
   .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative}
-  .subrayado{position:relative;white-space:nowrap}
-  .subrayado svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px}
+  .titular-acento{display:block;margin-top:.08em}
+  .subrayado{text-decoration:underline;text-decoration-color:var(--melocoton);text-decoration-thickness:.12em;text-underline-offset:.16em;text-decoration-skip-ink:none}
   .hero p.sub{font-size:1.18rem;color:var(--texto-suave);margin:26px 0 32px;max-width:540px}
   .hero .acciones{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
   .hero .nota{display:flex;flex-direction:column;gap:8px;font-size:.92rem;color:var(--texto-suave);background:var(--blanco);border:1px solid var(--borde);border-radius:16px;padding:14px 18px;box-shadow:0 8px 24px rgba(91,52,30,.06)}
@@ -281,6 +281,7 @@
   footer .grande{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.6rem;color:var(--crema);margin-bottom:10px;max-width:420px;line-height:1.25}
   footer a{color:#D9C9BE;text-decoration:none;margin-right:18px}
   footer a:hover{color:var(--melocoton)}
+  footer a.ig{display:inline-flex;align-items:center;gap:6px}
   footer .logo{color:var(--crema)}
 
   /* MÓVIL */
@@ -304,8 +305,6 @@
     .portada{margin:0 auto}
     .despues{position:static}
     nav .btn{display:none}
-    .subrayado{white-space:normal;text-decoration:underline;text-decoration-color:var(--melocoton);text-decoration-thickness:4px;text-underline-offset:7px}
-    .subrayado svg{display:none}
   }
 </style>
 </head>
@@ -338,8 +337,8 @@
 <header class="hero">
   <div class="wrap">
     <div class="revela">
-      <span class="eyebrow">Entreno + hábitos online</span>
-      <h1>El reto para mujeres que siempre lo dejan en la segunda semana: <em class="acento"><span class="subrayado">esta vez llegas al final.<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 C 60 2, 120 2, 180 7 S 270 12, 298 4" stroke="#F2C4A8" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span></em></h1>
+      <span class="eyebrow">Reto «Esta vez sí»</span>
+      <h1>El reto para mujeres que siempre lo dejan en la segunda semana: <em class="acento titular-acento"><span class="subrayado">esta vez sí, llegas&nbsp;al&nbsp;final.</span></em></h1>
       <p class="sub">Entreno y hábitos online para mujeres que van a tope con la vida y quieren cuidarse sin que sea otra obligación.</p>
       <div class="acciones">
         <a href="#contacto" class="btn">Quiero que me llames <span class="flecha">→</span></a>
@@ -772,9 +771,8 @@
       <a href="#" class="logo">ALICE MOLTÓ</a>
     </div>
     <div>
-      <!-- Comprueba que el usuario de Instagram es el correcto -->
-      <p style="margin-bottom:10px">
-        <a href="https://www.instagram.com/alice__molto__/" target="_blank" rel="noopener">Instagram</a>
+            <p style="margin-bottom:10px">
+        <a href="https://www.instagram.com/alice__molto/" target="_blank" rel="noopener" class="ig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@alice__molto</a>
         <a href="mailto:hola@alicemolto.com">hola@alicemolto.com</a>
       </p>
       <p>
