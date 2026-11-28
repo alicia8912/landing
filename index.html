@@ -184,6 +184,9 @@
   .pack li::before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border-radius:50%;background:var(--melocoton-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B4535' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/11px no-repeat}
   .pack li.extra{font-weight:600}
   .pack .btn{justify-content:center;width:100%}
+  .pack[data-href]{cursor:pointer}
+  .pack-link{color:inherit;text-decoration:none}
+  .pack[data-href]:hover .pack-link{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
   .ver-mas{display:block;text-align:center;font-weight:600;font-size:.92rem;color:var(--choco);margin-bottom:14px;text-decoration:none;border-bottom:1px solid transparent}
   .ver-mas:hover{text-decoration:underline}
   .domingo{background:var(--melocoton-suave);border:1px dashed var(--terracota);border-radius:16px;padding:16px 18px;margin-bottom:18px;font-size:.92rem}
@@ -547,9 +550,9 @@
 
     <div class="packs">
       <!-- PACK ENTRENO -->
-      <div class="pack revela">
+      <div class="pack revela" data-href="pack-entreno.html">
         <div class="pack-cab">
-          <h3>Pack Entreno</h3>
+          <h3><a href="pack-entreno.html" class="pack-link">Pack Entreno</a></h3>
           <p class="lema">Te doy el plan.</p>
         </div>
         <div class="pack-cuerpo">
@@ -569,10 +572,10 @@
       </div>
 
       <!-- PACK HÁBITOS -->
-      <div class="pack destacado revela">
+      <div class="pack destacado revela" data-href="pack-habitos.html">
         <div class="pack-cab">
           <span class="etiqueta">★ El más elegido</span>
-          <h3>Pack Hábitos</h3>
+          <h3><a href="pack-habitos.html" class="pack-link">Pack Hábitos</a></h3>
           <p class="lema">Te ayudo a crear el hábito.</p>
         </div>
         <div class="pack-cuerpo">
@@ -910,6 +913,16 @@
     var m = location.search.match(/[?&]pack=([^&]+)/);
     var sel = document.getElementById('pack');
     if (m && sel) { sel.value = decodeURIComponent(m[1].replace(/\+/g,' ')); }
+  })();
+
+  // Tarjetas de pack clicables: llevan a la página del pack (los botones siguen yendo al formulario)
+  (function(){
+    document.querySelectorAll('.pack[data-href]').forEach(function(card){
+      card.addEventListener('click', function(e){
+        if (e.target.closest('a, button')) return;
+        window.location.href = card.getAttribute('data-href');
+      });
+    });
   })();
 </script>
 </body>
