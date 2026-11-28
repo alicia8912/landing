@@ -184,6 +184,8 @@
   .pack li::before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border-radius:50%;background:var(--melocoton-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B4535' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/11px no-repeat}
   .pack li.extra{font-weight:600}
   .pack .btn{justify-content:center;width:100%}
+  .ver-mas{display:block;text-align:center;font-weight:600;font-size:.92rem;color:var(--choco);margin-bottom:14px;text-decoration:none;border-bottom:1px solid transparent}
+  .ver-mas:hover{text-decoration:underline}
   .domingo{background:var(--melocoton-suave);border:1px dashed var(--terracota);border-radius:16px;padding:16px 18px;margin-bottom:18px;font-size:.92rem}
   .domingo-titulo{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.08rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
 
@@ -328,7 +330,8 @@
 
   /* === OPCIÓN B: MARRÓN CHOCOLATE === */
   .aviso{background:linear-gradient(90deg,#3B2A22 0%,#4A3226 50%,#3B2A22 100%);color:var(--crema)}
-  .aviso .tag{background:var(--melocoton);color:var(--choco)}
+  .aviso .tag{background:rgba(242,196,168,.18);color:var(--melocoton);font-size:.74rem;letter-spacing:.16em;padding:6px 14px}
+  .aviso .tag .punto{display:none}
   .aviso .punto{background:var(--choco)}
   .aviso .texto strong{border-bottom-color:var(--melocoton)}
   .aviso .bolas span{border-color:var(--melocoton)}
@@ -560,6 +563,7 @@
             <li>Ajuste del plan una vez al mes</li>
             <li>Dudas por WhatsApp</li>
           </ul>
+          <a href="pack-entreno.html" class="ver-mas">Ver todos los detalles →</a>
           <a href="#contacto" class="btn btn-sec" data-pack="Pack Entreno">Quiero este</a>
         </div>
       </div>
@@ -585,6 +589,7 @@
             <li>Videollamada a mitad de programa</li>
             <li>Revisión final y siguiente paso</li>
           </ul>
+          <a href="pack-habitos.html" class="ver-mas">Ver todos los detalles →</a>
           <a href="#contacto" class="btn" data-pack="Pack Hábitos">Quiero este <span class="flecha">→</span></a>
         </div>
       </div>
@@ -898,6 +903,13 @@
     f.addEventListener('submit', function(){
       setTimeout(function(){ f.hidden = true; ok.hidden = false; }, 900);
     });
+  })();
+
+  // Si llega desde la página de un pack, marca ese pack en el formulario
+  (function(){
+    var m = location.search.match(/[?&]pack=([^&]+)/);
+    var sel = document.getElementById('pack');
+    if (m && sel) { sel.value = decodeURIComponent(m[1].replace(/\+/g,' ')); }
   })();
 </script>
 </body>
