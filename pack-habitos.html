@@ -238,6 +238,10 @@
         document.getElementById(t.getAttribute('aria-controls')).hidden = !sel;
       });
     }
+    if (location.hash === '#duo') {
+      var d = document.getElementById('t4');
+      if (d) { activa(d); setTimeout(function(){ document.querySelector('.tabs-sec').scrollIntoView({behavior:'smooth'}); }, 300); }
+    }
     tabs.forEach(function(t, i){
       t.addEventListener('click', function(){ activa(t); });
       t.addEventListener('keydown', function(e){

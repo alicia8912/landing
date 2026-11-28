@@ -198,6 +198,9 @@
   .duo .btn{position:relative;z-index:1;background:var(--melocoton);color:var(--texto);box-shadow:none}
   .duo .btn:hover{background:var(--blanco)}
   .duo .mano{color:var(--melocoton);display:block;margin-bottom:4px}
+  .duo-acciones{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1}
+  .duo-ver{color:var(--melocoton);font-weight:600;font-size:.9rem;text-decoration:none}
+  .duo-ver:hover{text-decoration:underline}
   .packs-nota{text-align:center;color:var(--texto-suave);font-size:.95rem;margin-top:26px}
 
   /* FUNDADORAS */
@@ -632,7 +635,10 @@
         <h3>Hazlo con una amiga.</h3>
         <p><strong>Pack Hábitos Dúo:</strong> el Pack Hábitos para dos, cada una con su plan, más un grupo de WhatsApp a tres, hábitos compartidos y un reto semanal juntas. Con amiga, hermana, madre o compañera de trabajo.</p>
       </div>
-      <a href="#contacto" class="btn" data-pack="Pack Hábitos Dúo">Lo queremos <span class="flecha">→</span></a>
+      <div class="duo-acciones">
+        <a href="#contacto" class="btn" data-pack="Pack Hábitos Dúo">Lo queremos <span class="flecha">→</span></a>
+        <a href="pack-habitos.html#duo" class="duo-ver">Ver todos los detalles →</a>
+      </div>
     </div>
 
     <p class="packs-nota">¿Terminas tu programa y quieres seguir? Tienes un mantenimiento mensual para que no se pierda lo conseguido.</p>
