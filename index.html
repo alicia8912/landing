@@ -16,11 +16,13 @@
     --arena:#EADBCD;
     --melocoton:#F2C4A8;
     --melocoton-suave:#F9E2D3;
-    --terracota:#C8693F;
-    --terracota-osc:#A9532F;
+    --terracota:#6B4535;
+    --terracota-osc:#4A3226;
     --salvia:#A9B89A;
     --salvia-suave:#E6ECDF;
     --texto:#3B2A22;
+    --choco:#4A3226;
+    --choco-osc:#2E211B;
     --texto-suave:#6E5A50;
     --blanco:#FFFFFF;
     --borde:#EADCCF;
@@ -46,12 +48,12 @@
   .cabecera{text-align:center;max-width:680px;margin:0 auto 48px}
   .cabecera p{color:var(--texto-suave);font-size:1.08rem}
 
-  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--terracota);color:var(--blanco);text-decoration:none;font-weight:600;padding:16px 30px;border-radius:999px;border:none;cursor:pointer;font-size:1rem;font-family:inherit;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 10px 24px rgba(200,105,63,.28)}
-  .btn:hover{background:var(--terracota-osc);transform:translateY(-2px);box-shadow:0 14px 30px rgba(200,105,63,.35)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--choco);color:var(--blanco);text-decoration:none;font-weight:600;padding:16px 30px;border-radius:999px;border:none;cursor:pointer;font-size:1rem;font-family:inherit;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 10px 24px rgba(74,50,38,.22)}
+  .btn:hover{background:var(--choco-osc);transform:translateY(-2px);box-shadow:0 14px 30px rgba(74,50,38,.3)}
   .btn .flecha{transition:transform .2s}
   .btn:hover .flecha{transform:translateX(4px)}
-  .btn-sec{background:transparent;color:var(--terracota);border:2px solid var(--terracota);box-shadow:none}
-  .btn-sec:hover{background:var(--terracota);color:var(--blanco);box-shadow:none}
+  .btn-sec{background:transparent;color:var(--choco);border:2px solid var(--choco);box-shadow:none}
+  .btn-sec:hover{background:var(--choco);color:var(--blanco);box-shadow:none}
 
   /* Aparecer al hacer scroll */
   .revela{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
@@ -59,7 +61,7 @@
   @media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}.cinta-track{animation:none!important}}
 
   /* AVISO SUPERIOR */
-  .aviso{background:linear-gradient(90deg,#B85C34 0%,#C8693F 50%,#D98A62 100%);color:var(--blanco);padding:12px 16px;position:relative;overflow:hidden}
+  .aviso{background:linear-gradient(90deg,#3B2A22 0%,#6B4535 50%,#5A3E30 100%);color:var(--blanco);padding:12px 16px;position:relative;overflow:hidden}
   .aviso::before{content:"";position:absolute;top:0;left:-40%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:brillo 4s ease-in-out infinite}
   @keyframes brillo{0%{left:-40%}60%,100%{left:120%}}
   .aviso .wrap{display:flex;align-items:center;justify-content:center;gap:14px 18px;flex-wrap:wrap;position:relative;z-index:1}
@@ -96,10 +98,10 @@
   .hero{padding:60px 0 100px;overflow:hidden;position:relative;z-index:0}
   .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(10px);z-index:-1}
   .hero::before{width:520px;height:520px;background:radial-gradient(circle,var(--melocoton-suave) 0%,transparent 70%);top:-120px;right:-120px}
-  .hero::after{width:420px;height:420px;background:radial-gradient(circle,var(--salvia-suave) 0%,transparent 70%);bottom:-160px;left:-140px}
+  .hero::after{width:420px;height:420px;background:radial-gradient(circle,var(--melocoton-suave) 0%,transparent 70%);bottom:-160px;left:-140px}
   .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative}
   .titular-acento{display:block;margin-top:.08em}
-  .subrayado{text-decoration:underline;text-decoration-color:var(--melocoton);text-decoration-thickness:.12em;text-underline-offset:.16em;text-decoration-skip-ink:none}
+  .subrayado{text-decoration:none}
   .hero p.sub{font-size:1.18rem;color:var(--texto-suave);margin:26px 0 32px;max-width:540px}
   .hero .acciones{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
   .hero .nota{display:flex;flex-direction:column;gap:8px;font-size:.92rem;color:var(--texto-suave);background:var(--blanco);border:1px solid var(--borde);border-radius:16px;padding:14px 18px;box-shadow:0 8px 24px rgba(91,52,30,.06)}
@@ -112,7 +114,7 @@
 
   /* FOTO CON ARCO */
   .marco{position:relative;max-width:440px;margin-left:auto;width:100%}
-  .marco::before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:240px 240px 28px 28px;background:var(--melocoton);z-index:0}
+  .marco::before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:240px 240px 28px 28px;background:var(--melocoton-suave);z-index:0}
   .foto{position:relative;z-index:1;aspect-ratio:4/5;border-radius:240px 240px 28px 28px;overflow:hidden;background:var(--crema-2)}
   .foto img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
   .foto-hueco{display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--terracota);color:var(--texto-suave);font-size:.95rem;padding:20px;background:repeating-linear-gradient(45deg,var(--crema-2),var(--crema-2) 12px,var(--crema) 12px,var(--crema) 24px)}
@@ -146,7 +148,7 @@
   .pilar{background:var(--blanco);border-radius:var(--radio);padding:34px 30px;box-shadow:var(--sombra);position:relative;overflow:hidden;transition:transform .3s}
   .pilar:hover{transform:translateY(-6px)}
   .pilar .icono{width:62px;height:62px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
-  .pilar:nth-child(1) .icono{background:var(--salvia-suave)}
+  .pilar:nth-child(1) .icono{background:var(--melocoton-suave)}
   .pilar:nth-child(2) .icono{background:var(--melocoton-suave)}
   .pilar:nth-child(3) .icono{background:var(--crema-2)}
   .pilar .num{position:absolute;top:18px;right:24px;font-family:'DM Serif Display',serif;font-size:3.4rem;color:var(--crema-2);line-height:1;font-weight:400}
@@ -167,8 +169,8 @@
   .pack{background:var(--blanco);border-radius:var(--radio);display:flex;flex-direction:column;position:relative;box-shadow:var(--sombra);overflow:hidden;transition:transform .3s}
   .pack:hover{transform:translateY(-6px)}
   .pack-cab{padding:28px 26px 22px;background:var(--crema-2)}
-  .pack:nth-child(1) .pack-cab{background:var(--salvia-suave)}
-  .pack.destacado .pack-cab{background:linear-gradient(135deg,var(--terracota),#D98A62);color:var(--blanco)}
+  .pack:nth-child(1) .pack-cab{background:var(--melocoton-suave)}
+  .pack.destacado .pack-cab{background:linear-gradient(135deg,var(--terracota),#5A3E30);color:var(--blanco)}
   .pack.destacado .pack-cab h3,.pack.destacado .pack-cab .lema{color:var(--blanco)}
   .pack.destacado{outline:3px solid var(--terracota);outline-offset:-3px;transform:scale(1.03)}
   .pack.destacado:hover{transform:scale(1.03) translateY(-6px)}
@@ -179,7 +181,7 @@
   .pack .formato{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--texto);background:var(--crema);border:1px solid var(--borde);padding:7px 12px;border-radius:999px;margin-bottom:18px;align-self:flex-start}
   .pack ul{list-style:none;margin-bottom:26px;flex-grow:1}
   .pack li{padding:8px 0 8px 30px;position:relative;font-size:.95rem}
-  .pack li::before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border-radius:50%;background:var(--melocoton-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C8693F' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/11px no-repeat}
+  .pack li::before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border-radius:50%;background:var(--melocoton-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B4535' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/11px no-repeat}
   .pack li.extra{font-weight:600}
   .pack .btn{justify-content:center;width:100%}
   .domingo{background:var(--melocoton-suave);border:1px dashed var(--terracota);border-radius:16px;padding:16px 18px;margin-bottom:18px;font-size:.92rem}
@@ -196,7 +198,7 @@
   .packs-nota{text-align:center;color:var(--texto-suave);font-size:.95rem;margin-top:26px}
 
   /* FUNDADORAS */
-  .fundadoras{background:linear-gradient(135deg,#C8693F 0%,#B85C34 100%);color:var(--crema);text-align:center;overflow:hidden}
+  .fundadoras{background:linear-gradient(135deg,#6B4535 0%,#3B2A22 100%);color:var(--crema);text-align:center;overflow:hidden}
   .fundadoras::before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;border:2px solid rgba(255,255,255,.12);left:-180px;top:-200px}
   .fundadoras::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;border:2px solid rgba(255,255,255,.12);right:-120px;bottom:-200px}
   .fundadoras .eyebrow{background:rgba(255,255,255,.18);color:var(--blanco)}
@@ -205,13 +207,13 @@
   .fundadoras strong{color:var(--blanco);background:rgba(255,255,255,.16);padding:1px 6px;border-radius:6px}
   .plazas{display:flex;justify-content:center;gap:14px;margin:26px 0 30px}
   .plaza{width:52px;height:52px;border-radius:50%;border:2px dashed rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--blanco)}
-  .fundadoras .btn{background:var(--blanco);color:var(--terracota);position:relative;z-index:1;box-shadow:0 12px 30px rgba(0,0,0,.15)}
+  .fundadoras .btn{background:var(--blanco);color:var(--choco);position:relative;z-index:1;box-shadow:0 12px 30px rgba(0,0,0,.15)}
   .fundadoras .btn:hover{background:var(--texto);color:var(--blanco)}
 
   /* SOBRE MI */
   .sobre .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
   .sobre .marco{margin:0 auto}
-  .sobre .marco::before{inset:22px 22px -22px -22px;background:var(--salvia-suave)}
+  .sobre .marco::before{inset:22px 22px -22px -22px;background:var(--melocoton-suave)}
   .sello{position:absolute;z-index:2;right:-18px;top:30px;width:118px;height:118px;border-radius:50%;background:var(--texto);color:var(--crema);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Caveat',cursive;font-size:1.3rem;line-height:1.05;transform:rotate(10deg);box-shadow:var(--sombra);padding:10px}
   .sobre p{margin-bottom:16px;color:var(--texto-suave);font-size:1.05rem}
   .sobre .destacada{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.35rem;color:var(--texto);line-height:1.4;border-left:3px solid var(--melocoton);padding-left:18px;margin-bottom:22px}
@@ -221,11 +223,11 @@
   .sino{background:var(--blanco)}
   .sino-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:940px;margin:0 auto}
   .caja{border-radius:var(--radio);padding:34px}
-  .caja.si{background:var(--salvia-suave)}
+  .caja.si{background:var(--melocoton-suave)}
   .caja.no{background:var(--crema-2)}
   .caja h3{margin-bottom:18px;display:flex;align-items:center;gap:12px}
   .caja h3 .bola{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;font-family:'Manrope',sans-serif}
-  .caja.si .bola{background:#7F9670;color:var(--blanco)}
+  .caja.si .bola{background:var(--choco);color:var(--blanco)}
   .caja.no .bola{background:var(--terracota);color:var(--blanco)}
   .caja ul{list-style:none}
   .caja li{padding:10px 0;border-bottom:1px solid rgba(59,42,34,.08)}
@@ -241,13 +243,26 @@
   details[open] summary::after{transform:rotate(45deg)}
   details p{padding:0 0 20px;color:var(--texto-suave)}
 
-  /* GUIA */
-  .guia{background:var(--crema-2)}
-  .guia-caja{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center;max-width:860px;margin:0 auto;background:var(--blanco);border-radius:28px;padding:44px;box-shadow:var(--sombra)}
-  .portada{width:170px;aspect-ratio:3/4;border-radius:10px 16px 16px 10px;background:linear-gradient(160deg,var(--melocoton) 0%,#EBA987 100%);box-shadow:8px 10px 0 var(--arena),var(--sombra);transform:rotate(-5deg);padding:20px 16px;display:flex;flex-direction:column;justify-content:space-between;color:var(--texto);border-left:8px solid var(--terracota)}
-  .portada b{font-family:'DM Serif Display',serif;font-size:1.15rem;line-height:1.15}
-  .portada span{font-family:'Caveat',cursive;font-size:1.2rem}
-  .guia p{color:var(--texto-suave);margin-bottom:24px}
+
+  /* NEWSLETTER */
+  .news{background:#2E211B;color:var(--crema);text-align:center;position:relative;overflow:hidden;padding:110px 0}
+  .news::before{content:"";position:absolute;inset:28px;border:1px solid rgba(242,196,168,.22);border-radius:28px;pointer-events:none}
+  .news .wrap{position:relative;z-index:1;max-width:720px}
+  .news .linea{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--melocoton);text-transform:uppercase;letter-spacing:.32em;font-size:.72rem;font-weight:600;margin-bottom:26px}
+  .news .linea::before,.news .linea::after{content:"";width:48px;height:1px;background:rgba(242,196,168,.5)}
+  .news h2{color:var(--crema);font-size:clamp(2.2rem,5.4vw,3.4rem);line-height:1.08;margin-bottom:18px}
+  .news h2 em{color:var(--melocoton);font-style:italic;white-space:nowrap}
+  .news p.texto{color:#D9C9BE;font-size:1.08rem;max-width:520px;margin:0 auto 38px}
+  .news-form{display:flex;max-width:520px;margin:0 auto;background:transparent;padding:0;border-radius:0;box-shadow:none;border-bottom:1px solid rgba(242,196,168,.55);transition:border-color .3s}
+  .news-form:focus-within{border-color:var(--melocoton)}
+  .news-form input[type=email]{flex:1;background:transparent;border:none;color:var(--crema);font-family:inherit;font-size:1.05rem;padding:16px 4px;outline:none}
+  .news-form input[type=email]::placeholder{color:#A8968B}
+  .news-form button{background:none;border:none;color:var(--melocoton);font-family:inherit;font-weight:600;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:0 4px 0 16px;white-space:nowrap;transition:color .2s}
+  .news-form button:hover{color:var(--crema)}
+  .news .legal{font-size:.8rem;color:#A8968B;margin-top:18px}
+  .news .legal a{color:#D9C9BE}
+  .news-ok{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.5rem;color:var(--melocoton)}
+  @media (max-width:880px){.news{padding:84px 0}.news::before{inset:14px}}
 
   /* FORMULARIO */
   .form-sec{background:var(--blanco)}
@@ -307,11 +322,43 @@
     form{padding:26px 22px}
     .fila{grid-template-columns:1fr}
     .duo{padding:28px 24px}
-    .guia-caja{grid-template-columns:1fr;text-align:center;padding:34px 24px;gap:34px}
-    .portada{margin:0 auto}
     .despues{position:static}
     nav .btn{display:none}
   }
+
+  /* === OPCIÓN B: MARRÓN CHOCOLATE === */
+  .aviso{background:linear-gradient(90deg,#3B2A22 0%,#4A3226 50%,#3B2A22 100%);color:var(--crema)}
+  .aviso .tag{background:var(--melocoton);color:var(--choco)}
+  .aviso .punto{background:var(--choco)}
+  .aviso .texto strong{border-bottom-color:var(--melocoton)}
+  .aviso .bolas span{border-color:var(--melocoton)}
+  @keyframes enciende{0%,60%,100%{background:transparent;transform:scale(1)}20%,40%{background:var(--melocoton);transform:scale(1.15)}}
+  .aviso a{background:var(--melocoton);color:var(--choco)}
+  .aviso a:hover{background:var(--blanco)}
+  .aviso::before{background:linear-gradient(90deg,transparent,rgba(242,196,168,.18),transparent)}
+  .cinta{background:var(--choco);color:var(--crema)}
+  .cinta-track span::after{color:var(--melocoton)}
+  .pack.destacado .pack-cab{background:linear-gradient(135deg,#3B2A22,#5A3E30)}
+  .pack.destacado .pack-cab .lema{color:var(--melocoton)}
+  .pack.destacado .etiqueta{background:var(--melocoton);color:var(--choco)}
+  .pack.destacado{outline-color:var(--choco)}
+  .fundadoras{background:linear-gradient(135deg,#3B2A22 0%,#4A3226 100%)}
+  .fundadoras::before,.fundadoras::after{border-color:rgba(242,196,168,.18)}
+  .fundadoras .eyebrow{background:rgba(242,196,168,.18);color:var(--melocoton)}
+  .fundadoras strong{color:var(--melocoton);background:rgba(242,196,168,.12)}
+  .plaza{border-color:rgba(242,196,168,.7);color:var(--melocoton)}
+  .fundadoras .btn{background:var(--melocoton);color:var(--choco)}
+  .fundadoras .btn:hover{background:var(--blanco);color:var(--choco)}
+
+  /* Cómo funciona en chocolate */
+  .pasos-sec{background:linear-gradient(135deg,#3B2A22 0%,#4A3226 100%)}
+  .pasos-sec .eyebrow{background:rgba(242,196,168,.18);color:var(--melocoton)}
+  .pasos-sec h2{color:var(--crema)}
+  .pasos-sec h2 em.acento{color:var(--melocoton)}
+  .pasos-sec .paso h3{color:var(--crema)}
+  .pasos-sec .paso p{color:#D9C9BE}
+  .pasos-sec .paso .circ{background:#43302A;color:var(--melocoton);border-color:var(--melocoton);box-shadow:0 0 0 8px #43302A}
+  .pasos-sec .pasos::before{border-top-color:rgba(242,196,168,.45)}
 </style>
 </head>
 <body>
@@ -349,15 +396,15 @@
       <div class="acciones">
         <a href="#contacto" class="btn">Quiero que me llames <span class="flecha">→</span></a>
         <div class="nota">
-          <div class="nota-item"><span class="nota-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span><span><strong>1 minuto</strong> para rellenar un formulario corto</span></div>
-          <div class="nota-item"><span class="nota-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><strong>Te llamo yo</strong>, el día y la hora que te vengan bien</span></div>
-          <div class="nota-item"><span class="nota-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Sin compromiso</strong>: si no te encaja, no pasa nada</span></div>
+          <div class="nota-item"><span class="nota-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B4535" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span><span><strong>1 minuto</strong> para rellenar un formulario corto</span></div>
+          <div class="nota-item"><span class="nota-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B4535" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><strong>Te llamo yo</strong>, el día y la hora que te vengan bien</span></div>
+          <div class="nota-item"><span class="nota-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B4535" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Sin compromiso</strong>: si no te encaja, no pasa nada</span></div>
         </div>
       </div>
       <div class="confianza">
-        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>En casa o en el gym</span>
-        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Sin dietas imposibles</span>
-        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>100% online</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B4535" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>En casa o en el gym</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B4535" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Sin dietas imposibles</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B4535" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>100% online</span>
       </div>
     </div>
 
@@ -366,11 +413,11 @@
            <div class="foto"><img src="foto-hero.jpg" alt="Alice Moltó, entrenadora"></div> -->
       <div class="foto"><img src="foto-hero.jpg" alt="Alice Moltó, entrenadora personal" width="900" height="1125"></div>
       <div class="chapa c1">
-        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B4535" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
         <span>Programas de 6 semanas<small>con principio y final</small></span>
       </div>
       <div class="chapa c2">
-        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B4535" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
         <span>No vas sola<small>seguimiento continuo conmigo</small></span>
       </div>
     </div>
@@ -439,13 +486,13 @@
     <div class="pilares">
       <div class="pilar revela">
         <span class="num">01</span>
-        <div class="icono"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6F8560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8z"/><path d="M12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg></div>
+        <div class="icono"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6B4535" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8z"/><path d="M12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg></div>
         <h3>Hábitos pequeños</h3>
         <p>Cambios que puedes hacer con poco tiempo y que se mantienen cuando la semana se complica.</p>
       </div>
       <div class="pilar revela">
         <span class="num">02</span>
-        <div class="icono"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M2 5v6M4 5v6M3 11v9M22 5c-2 0-2 3-2 6h2v9"/></svg></div>
+        <div class="icono"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6B4535" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M2 5v6M4 5v6M3 11v9M22 5c-2 0-2 3-2 6h2v9"/></svg></div>
         <h3>Sin dietas imposibles</h3>
         <p>Nada de prohibir el pan ni de contar cada caloría. Hábitos de alimentación que puedes sostener.</p>
       </div>
@@ -552,7 +599,7 @@
           <p class="para">Para ti si viajas mucho, tu agenda cambia cada semana o no tienes tiempo ni cabeza para organizarte.</p>
           <span class="formato">6 semanas + 6 de mantenimiento incluidas</span>
           <div class="domingo">
-            <p class="domingo-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Cada domingo planificamos tu semana</p>
+            <p class="domingo-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B4535" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Cada domingo planificamos tu semana</p>
             <p>Según lo que tengas esa semana: viajes, cenas, turnos, cumpleaños, una semana con los niños enfermos… Tú me cuentas tus planes y yo te encajo los entrenos y los hábitos donde caben de verdad. Con lista de la compra orientativa y plan B por si algo se tuerce.</p>
           </div>
           <ul>
@@ -663,24 +710,6 @@
   </div>
 </section>
 
-<!-- ============ GUÍA GRATIS ============ -->
-<section class="guia">
-  <div class="wrap">
-    <div class="guia-caja revela">
-      <div class="portada" aria-hidden="true">
-        <b>Guía para reconectar contigo en 7 días</b>
-        <span>por Alice</span>
-      </div>
-      <div>
-        <span class="eyebrow">¿Aún no estás lista?</span>
-        <h2>Empieza por <em class="acento">la guía gratis</em></h2>
-        <p>7 días para reconectar contigo, sin presión. Te la mando por email y, si te gusta, sigues recibiendo mis emails semanales.</p>
-                <a href="guia.html" class="btn btn-sec">Quiero la guía gratis</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ FORMULARIO ============ -->
 <section class="form-sec" id="contacto">
   <div class="wrap">
@@ -768,6 +797,26 @@
   </div>
 </section>
 
+<!-- ============ NEWSLETTER ============ -->
+<section class="news" hidden>
+  <div class="wrap revela">
+    <p class="linea">Newsletter</p>
+    <h2>¿Quieres enterarte <em>de todo?</em></h2>
+    <p class="texto">Suscríbete y te escribo una vez por semana: hábitos, entreno y cosas que funcionan de verdad en una vida con prisa.</p>
+    <!-- CONEXIÓN NEWSLETTER: pega en action la URL del formulario de Brevo de la newsletter -->
+    <iframe name="brevo_news" title="Envío newsletter" style="display:none" aria-hidden="true"></iframe>
+    <form class="news-form" id="news-form" method="POST" action="PEGA_AQUI_URL_NEWSLETTER" target="brevo_news">
+      <input type="email" name="EMAIL" required placeholder="Tu email" autocomplete="email" aria-label="Tu email">
+      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+      <input type="hidden" name="locale" value="es">
+      <input type="hidden" name="html_type" value="simple">
+      <button type="submit">Suscribirme →</button>
+    </form>
+    <p class="news-ok" id="news-ok" hidden>¡Hecho! Mira tu bandeja de entrada ✦</p>
+    <p class="legal">Al suscribirte aceptas la <a href="privacidad.html" target="_blank">política de privacidad</a>.</p>
+  </div>
+</section>
+
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
@@ -839,6 +888,15 @@
         ok.hidden = false;
         ok.scrollIntoView({behavior:'smooth', block:'center'});
       }, 1200);
+    });
+  })();
+
+  // Newsletter
+  (function(){
+    var f = document.getElementById('news-form'), ok = document.getElementById('news-ok');
+    if (!f || !ok) return;
+    f.addEventListener('submit', function(){
+      setTimeout(function(){ f.hidden = true; ok.hidden = false; }, 900);
     });
   })();
 </script>
