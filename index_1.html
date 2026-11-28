@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alice Moltó · Entreno y hábitos online para mujeres</title>
+<meta name="description" content="Entreno y hábitos online para mujeres que van a tope con la vida y quieren cuidarse sin que sea otra obligación. Esta vez llegas al final.">
+<link rel="canonical" href="https://alicemolto.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#FBF6F1;
+    --crema-2:#F5EBE1;
+    --arena:#EADBCD;
+    --melocoton:#F2C4A8;
+    --melocoton-suave:#F9E2D3;
+    --terracota:#C8693F;
+    --terracota-osc:#A9532F;
+    --salvia:#A9B89A;
+    --salvia-suave:#E6ECDF;
+    --texto:#3B2A22;
+    --choco:#4A3226;
+    --choco-osc:#2E211B;
+    --texto-suave:#6E5A50;
+    --blanco:#FFFFFF;
+    --borde:#EADCCF;
+    --radio:22px;
+    --sombra:0 18px 50px rgba(91,52,30,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{font-family:'Manrope',system-ui,sans-serif;color:var(--texto);background:var(--crema);line-height:1.6;font-size:17px;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:var(--terracota)}
+  h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.12;color:var(--texto);letter-spacing:-.01em}
+  h1{font-size:clamp(2.2rem,5.6vw,3.6rem)}
+  h2{font-size:clamp(1.8rem,4.2vw,2.6rem);margin-bottom:.5em}
+  h3{font-size:1.35rem}
+  em.acento{font-style:italic;color:var(--terracota);font-weight:400}
+  h2 em.acento{white-space:nowrap}
+  .mano{font-family:'Caveat',cursive;font-weight:700;color:var(--terracota);font-size:1.6rem;line-height:1}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+  section{padding:90px 0;position:relative}
+  .eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;font-weight:600;color:var(--terracota);background:var(--melocoton-suave);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+  .centro{text-align:center}
+  .cabecera{text-align:center;max-width:680px;margin:0 auto 48px}
+  .cabecera p{color:var(--texto-suave);font-size:1.08rem}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--choco);color:var(--blanco);text-decoration:none;font-weight:600;padding:16px 30px;border-radius:999px;border:none;cursor:pointer;font-size:1rem;font-family:inherit;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 10px 24px rgba(74,50,38,.22)}
+  .btn:hover{background:var(--choco-osc);transform:translateY(-2px);box-shadow:0 14px 30px rgba(74,50,38,.3)}
+  .btn .flecha{transition:transform .2s}
+  .btn:hover .flecha{transform:translateX(4px)}
+  .btn-sec{background:transparent;color:var(--choco);border:2px solid var(--choco);box-shadow:none}
+  .btn-sec:hover{background:var(--choco);color:var(--blanco);box-shadow:none}
+
+  /* Aparecer al hacer scroll */
+  .revela{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .revela.visible{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}.cinta-track{animation:none!important}}
+
+  /* AVISO SUPERIOR */
+  .aviso{background:linear-gradient(90deg,#B85C34 0%,#C8693F 50%,#D98A62 100%);color:var(--blanco);padding:12px 16px;position:relative;overflow:hidden}
+  .aviso::before{content:"";position:absolute;top:0;left:-40%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:brillo 4s ease-in-out infinite}
+  @keyframes brillo{0%{left:-40%}60%,100%{left:120%}}
+  .aviso .wrap{display:flex;align-items:center;justify-content:center;gap:14px 18px;flex-wrap:wrap;position:relative;z-index:1}
+  .aviso .tag{background:var(--blanco);color:var(--terracota);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;display:flex;align-items:center;gap:7px}
+  .aviso .punto{width:8px;height:8px;border-radius:50%;background:var(--terracota);animation:late 1.4s ease-in-out infinite}
+  @keyframes late{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+  .aviso .texto{font-size:1rem;font-weight:500;display:grid;min-width:min(520px,100%);text-align:center}
+  .aviso .msg{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;pointer-events:none}
+  .aviso .msg.activo{opacity:1;transform:none}
+  .aviso .texto strong{font-weight:700;border-bottom:2px solid var(--melocoton)}
+  .aviso .bolas{display:flex;gap:5px}
+  .aviso .bolas span{width:14px;height:14px;border-radius:50%;border:2px solid var(--blanco)}
+  .aviso a{background:var(--texto);color:var(--blanco);font-weight:700;font-size:.88rem;text-decoration:none;padding:8px 18px;border-radius:999px;white-space:nowrap;transition:transform .2s,background .2s}
+  .aviso a:hover{background:#22170f;transform:translateY(-1px)}
+  .aviso .bolas span{animation:enciende 2.5s ease-in-out infinite}
+  .aviso .bolas span:nth-child(2){animation-delay:.2s}
+  .aviso .bolas span:nth-child(3){animation-delay:.4s}
+  .aviso .bolas span:nth-child(4){animation-delay:.6s}
+  .aviso .bolas span:nth-child(5){animation-delay:.8s}
+  @keyframes enciende{0%,60%,100%{background:transparent;transform:scale(1)}20%,40%{background:var(--blanco);transform:scale(1.15)}}
+  .aviso a .fl{display:inline-block;animation:empuja 1.2s ease-in-out infinite}
+  @keyframes empuja{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+  @media (max-width:600px){.aviso .bolas{display:none}.aviso .texto{font-size:.92rem;min-width:0;width:100%}}
+  @media (prefers-reduced-motion:reduce){.aviso::before,.aviso .punto,.aviso .bolas span,.aviso a .fl{animation:none}}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:20;background:rgba(251,246,241,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(234,220,207,.7)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.2rem;letter-spacing:.12em;text-decoration:none;color:var(--texto)}
+  .logo span{color:var(--terracota)}
+  nav .btn{padding:11px 22px;font-size:.9rem;box-shadow:none}
+
+  /* HERO */
+  .hero{padding:60px 0 100px;overflow:hidden;position:relative;z-index:0}
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(10px);z-index:-1}
+  .hero::before{width:520px;height:520px;background:radial-gradient(circle,var(--melocoton-suave) 0%,transparent 70%);top:-120px;right:-120px}
+  .hero::after{width:420px;height:420px;background:radial-gradient(circle,var(--salvia-suave) 0%,transparent 70%);bottom:-160px;left:-140px}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative}
+  .titular-acento{display:block;margin-top:.08em}
+  .subrayado{text-decoration:underline;text-decoration-color:var(--melocoton);text-decoration-thickness:.12em;text-underline-offset:.16em;text-decoration-skip-ink:none}
+  .hero p.sub{font-size:1.18rem;color:var(--texto-suave);margin:26px 0 32px;max-width:540px}
+  .hero .acciones{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+  .hero .nota{display:flex;flex-direction:column;gap:8px;font-size:.92rem;color:var(--texto-suave);background:var(--blanco);border:1px solid var(--borde);border-radius:16px;padding:14px 18px;box-shadow:0 8px 24px rgba(91,52,30,.06)}
+  .hero .nota-item{display:flex;align-items:center;gap:10px}
+  .hero .nota-item strong{color:var(--texto);font-weight:700}
+  .hero .nota-ico{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--melocoton-suave);display:flex;align-items:center;justify-content:center}
+  .confianza{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:.92rem;color:var(--texto-suave)}
+  .confianza span{display:flex;align-items:center;gap:8px}
+  .confianza svg{flex-shrink:0}
+
+  /* FOTO CON ARCO */
+  .marco{position:relative;max-width:440px;margin-left:auto;width:100%}
+  .marco::before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:240px 240px 28px 28px;background:var(--melocoton);z-index:0}
+  .foto{position:relative;z-index:1;aspect-ratio:4/5;border-radius:240px 240px 28px 28px;overflow:hidden;background:var(--crema-2)}
+  .foto img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .foto-hueco{display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--terracota);color:var(--texto-suave);font-size:.95rem;padding:20px;background:repeating-linear-gradient(45deg,var(--crema-2),var(--crema-2) 12px,var(--crema) 12px,var(--crema) 24px)}
+  .chapa{position:absolute;z-index:2;background:var(--blanco);border-radius:16px;padding:12px 16px;box-shadow:var(--sombra);font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .chapa .ico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--melocoton-suave)}
+  .chapa small{display:block;font-weight:400;color:var(--texto-suave);font-size:.78rem}
+  .chapa.c1{top:18%;left:-46px;animation:flota 6s ease-in-out infinite}
+  .chapa.c2{bottom:12%;right:-34px;animation:flota 7s ease-in-out infinite .8s}
+  @keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* CINTA */
+  .cinta{background:var(--terracota);color:var(--crema);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg) scale(1.03);margin:-10px 0 0;position:relative;z-index:2}
+  .cinta-track{display:flex;gap:42px;width:max-content;animation:desliza 32s linear infinite;font-family:'DM Serif Display',serif;font-style:italic;font-size:1.25rem}
+  .cinta-track span{display:flex;align-items:center;gap:42px;white-space:nowrap}
+  .cinta-track span::after{content:"✦";font-style:normal;color:var(--melocoton);font-size:.9rem}
+  @keyframes desliza{to{transform:translateX(-50%)}}
+
+  /* TE SUENA (burbujas de chat) */
+  .suena{background:var(--blanco)}
+  .chat{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  .burbuja{max-width:78%;padding:15px 20px;border-radius:22px;font-size:1.05rem;position:relative;box-shadow:0 4px 14px rgba(91,52,30,.06)}
+  .burbuja.izq{align-self:flex-start;background:var(--crema-2);border-bottom-left-radius:6px}
+  .burbuja.der{align-self:flex-end;background:var(--melocoton-suave);border-bottom-right-radius:6px}
+  .burbuja{font-style:italic}
+  .burbuja .hora{font-style:normal;display:block;text-align:right;font-size:.72rem;color:var(--texto-suave);margin-top:4px}
+  .remate{max-width:760px;margin:56px auto 0;text-align:center;font-family:'DM Serif Display',serif;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.3}
+  .remate em{color:var(--terracota)}
+
+  /* PILARES */
+  .pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .pilar{background:var(--blanco);border-radius:var(--radio);padding:34px 30px;box-shadow:var(--sombra);position:relative;overflow:hidden;transition:transform .3s}
+  .pilar:hover{transform:translateY(-6px)}
+  .pilar .icono{width:62px;height:62px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+  .pilar:nth-child(1) .icono{background:var(--salvia-suave)}
+  .pilar:nth-child(2) .icono{background:var(--melocoton-suave)}
+  .pilar:nth-child(3) .icono{background:var(--crema-2)}
+  .pilar .num{position:absolute;top:18px;right:24px;font-family:'DM Serif Display',serif;font-size:3.4rem;color:var(--crema-2);line-height:1;font-weight:400}
+  .pilar h3{margin-bottom:10px}
+  .pilar p{color:var(--texto-suave)}
+
+  /* PASOS */
+  .pasos-sec{background:var(--crema-2)}
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;position:relative}
+  .pasos::before{content:"";position:absolute;top:36px;left:16%;right:16%;border-top:2px dashed var(--melocoton);z-index:0}
+  .paso{text-align:center;position:relative;z-index:1}
+  .paso .circ{width:72px;height:72px;border-radius:50%;background:var(--blanco);color:var(--terracota);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1.9rem;font-weight:400;margin:0 auto 20px;border:2px solid var(--melocoton);box-shadow:0 0 0 8px var(--crema-2)}
+  .paso h3{margin-bottom:8px}
+  .paso p{color:var(--texto-suave);max-width:290px;margin:0 auto}
+
+  /* PACKS */
+  .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .pack{background:var(--blanco);border-radius:var(--radio);display:flex;flex-direction:column;position:relative;box-shadow:var(--sombra);overflow:hidden;transition:transform .3s}
+  .pack:hover{transform:translateY(-6px)}
+  .pack-cab{padding:28px 26px 22px;background:var(--crema-2)}
+  .pack:nth-child(1) .pack-cab{background:var(--salvia-suave)}
+  .pack.destacado .pack-cab{background:linear-gradient(135deg,var(--terracota),#D98A62);color:var(--blanco)}
+  .pack.destacado .pack-cab h3,.pack.destacado .pack-cab .lema{color:var(--blanco)}
+  .pack.destacado{outline:3px solid var(--terracota);outline-offset:-3px;transform:scale(1.03)}
+  .pack.destacado:hover{transform:scale(1.03) translateY(-6px)}
+  .etiqueta{display:inline-block;background:var(--blanco);color:var(--terracota);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+  .pack .lema{font-family:'DM Serif Display',serif;font-style:italic;color:var(--terracota);margin-top:6px;font-size:1.05rem}
+  .pack-cuerpo{padding:24px 26px 28px;display:flex;flex-direction:column;flex-grow:1}
+  .pack .para{font-size:.93rem;color:var(--texto-suave);margin-bottom:16px}
+  .pack .formato{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--texto);background:var(--crema);border:1px solid var(--borde);padding:7px 12px;border-radius:999px;margin-bottom:18px;align-self:flex-start}
+  .pack ul{list-style:none;margin-bottom:26px;flex-grow:1}
+  .pack li{padding:8px 0 8px 30px;position:relative;font-size:.95rem}
+  .pack li::before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border-radius:50%;background:var(--melocoton-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C8693F' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/11px no-repeat}
+  .pack li.extra{font-weight:600}
+  .pack .btn{justify-content:center;width:100%}
+  .domingo{background:var(--melocoton-suave);border:1px dashed var(--terracota);border-radius:16px;padding:16px 18px;margin-bottom:18px;font-size:.92rem}
+  .domingo-titulo{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.08rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+
+  .duo{margin-top:36px;background:var(--texto);color:var(--crema);border-radius:var(--radio);padding:34px 38px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;position:relative;overflow:hidden}
+  .duo::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--terracota);opacity:.25;right:-60px;top:-80px}
+  .duo h3{color:var(--crema);margin-bottom:6px}
+  .duo p{max-width:640px;color:#E4D6CC;position:relative;z-index:1}
+  .duo strong{color:var(--melocoton)}
+  .duo .btn{position:relative;z-index:1;background:var(--melocoton);color:var(--texto);box-shadow:none}
+  .duo .btn:hover{background:var(--blanco)}
+  .duo .mano{color:var(--melocoton);display:block;margin-bottom:4px}
+  .packs-nota{text-align:center;color:var(--texto-suave);font-size:.95rem;margin-top:26px}
+
+  /* FUNDADORAS */
+  .fundadoras{background:linear-gradient(135deg,#C8693F 0%,#B85C34 100%);color:var(--crema);text-align:center;overflow:hidden}
+  .fundadoras::before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;border:2px solid rgba(255,255,255,.12);left:-180px;top:-200px}
+  .fundadoras::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;border:2px solid rgba(255,255,255,.12);right:-120px;bottom:-200px}
+  .fundadoras .eyebrow{background:rgba(255,255,255,.18);color:var(--blanco)}
+  .fundadoras h2{color:var(--blanco);font-size:clamp(2.2rem,5vw,3.2rem)}
+  .fundadoras p{max-width:620px;margin:0 auto 34px;color:#FBEDE4;font-size:1.15rem;position:relative;z-index:1}
+  .fundadoras strong{color:var(--blanco);background:rgba(255,255,255,.16);padding:1px 6px;border-radius:6px}
+  .plazas{display:flex;justify-content:center;gap:14px;margin:26px 0 30px}
+  .plaza{width:52px;height:52px;border-radius:50%;border:2px dashed rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--blanco)}
+  .fundadoras .btn{background:var(--blanco);color:var(--choco);position:relative;z-index:1;box-shadow:0 12px 30px rgba(0,0,0,.15)}
+  .fundadoras .btn:hover{background:var(--texto);color:var(--blanco)}
+
+  /* SOBRE MI */
+  .sobre .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+  .sobre .marco{margin:0 auto}
+  .sobre .marco::before{inset:22px 22px -22px -22px;background:var(--salvia-suave)}
+  .sello{position:absolute;z-index:2;right:-18px;top:30px;width:118px;height:118px;border-radius:50%;background:var(--texto);color:var(--crema);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Caveat',cursive;font-size:1.3rem;line-height:1.05;transform:rotate(10deg);box-shadow:var(--sombra);padding:10px}
+  .sobre p{margin-bottom:16px;color:var(--texto-suave);font-size:1.05rem}
+  .sobre .destacada{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.35rem;color:var(--texto);line-height:1.4;border-left:3px solid var(--melocoton);padding-left:18px;margin-bottom:22px}
+  .firma{font-family:'Caveat',cursive;font-size:2.4rem;color:var(--terracota);line-height:1;margin-top:8px}
+
+  /* SI / NO */
+  .sino{background:var(--blanco)}
+  .sino-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:940px;margin:0 auto}
+  .caja{border-radius:var(--radio);padding:34px}
+  .caja.si{background:var(--salvia-suave)}
+  .caja.no{background:var(--crema-2)}
+  .caja h3{margin-bottom:18px;display:flex;align-items:center;gap:12px}
+  .caja h3 .bola{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;font-family:'Manrope',sans-serif}
+  .caja.si .bola{background:#7F9670;color:var(--blanco)}
+  .caja.no .bola{background:var(--terracota);color:var(--blanco)}
+  .caja ul{list-style:none}
+  .caja li{padding:10px 0;border-bottom:1px solid rgba(59,42,34,.08)}
+  .caja li:last-child{border-bottom:none}
+
+  /* FAQ */
+  .faq{max-width:780px;margin:0 auto}
+  details{background:var(--blanco);border-radius:16px;margin-bottom:12px;padding:0 24px;box-shadow:0 4px 16px rgba(91,52,30,.05);transition:box-shadow .2s}
+  details[open]{box-shadow:var(--sombra)}
+  summary{cursor:pointer;padding:20px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--melocoton-suave);color:var(--terracota);display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:transform .25s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:0 0 20px;color:var(--texto-suave)}
+
+
+  /* NEWSLETTER */
+  .news{background:#2E211B;color:var(--crema);text-align:center;position:relative;overflow:hidden;padding:110px 0}
+  .news::before{content:"";position:absolute;inset:28px;border:1px solid rgba(242,196,168,.22);border-radius:28px;pointer-events:none}
+  .news .wrap{position:relative;z-index:1;max-width:720px}
+  .news .linea{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--melocoton);text-transform:uppercase;letter-spacing:.32em;font-size:.72rem;font-weight:600;margin-bottom:26px}
+  .news .linea::before,.news .linea::after{content:"";width:48px;height:1px;background:rgba(242,196,168,.5)}
+  .news h2{color:var(--crema);font-size:clamp(2.2rem,5.4vw,3.4rem);line-height:1.08;margin-bottom:18px}
+  .news h2 em{color:var(--melocoton);font-style:italic;white-space:nowrap}
+  .news p.texto{color:#D9C9BE;font-size:1.08rem;max-width:520px;margin:0 auto 38px}
+  .news-form{display:flex;max-width:520px;margin:0 auto;background:transparent;padding:0;border-radius:0;box-shadow:none;border-bottom:1px solid rgba(242,196,168,.55);transition:border-color .3s}
+  .news-form:focus-within{border-color:var(--melocoton)}
+  .news-form input[type=email]{flex:1;background:transparent;border:none;color:var(--crema);font-family:inherit;font-size:1.05rem;padding:16px 4px;outline:none}
+  .news-form input[type=email]::placeholder{color:#A8968B}
+  .news-form button{background:none;border:none;color:var(--melocoton);font-family:inherit;font-weight:600;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:0 4px 0 16px;white-space:nowrap;transition:color .2s}
+  .news-form button:hover{color:var(--crema)}
+  .news .legal{font-size:.8rem;color:#A8968B;margin-top:18px}
+  .news .legal a{color:#D9C9BE}
+  .news-ok{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.5rem;color:var(--melocoton)}
+  @media (max-width:880px){.news{padding:84px 0}.news::before{inset:14px}}
+
+  /* FORMULARIO */
+  .form-sec{background:var(--blanco)}
+  .form-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start;max-width:1000px;margin:0 auto}
+  .despues{position:sticky;top:100px}
+  .despues h3{margin-bottom:20px}
+  .despues ol{list-style:none;counter-reset:d}
+  .despues li{counter-increment:d;position:relative;padding:0 0 22px 52px;color:var(--texto-suave)}
+  .despues li strong{display:block;color:var(--texto);margin-bottom:2px}
+  .despues li::before{content:counter(d);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--melocoton-suave);color:var(--terracota);font-family:'DM Serif Display',serif;font-weight:400;display:flex;align-items:center;justify-content:center}
+  .despues .mano{display:block;margin-top:6px;transform:rotate(-3deg)}
+  form{background:var(--crema);border-radius:28px;padding:38px;box-shadow:var(--sombra)}
+  .campo{margin-bottom:20px}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{display:block;font-weight:600;margin-bottom:7px;font-size:.95rem}
+  .ayuda{font-weight:400;color:var(--texto-suave);font-size:.85rem}
+  input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:14px 16px;border:1px solid var(--borde);border-radius:12px;font-family:inherit;font-size:1rem;background:var(--blanco);color:var(--texto);transition:border-color .2s,box-shadow .2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--terracota);box-shadow:0 0 0 4px var(--melocoton-suave)}
+  textarea{min-height:90px;resize:vertical}
+  .opciones{display:flex;flex-wrap:wrap;gap:10px}
+  .opciones label{font-weight:500;display:flex;align-items:center;gap:8px;background:var(--blanco);border:1px solid var(--borde);padding:10px 16px;border-radius:999px;cursor:pointer;margin:0;transition:all .2s}
+  .opciones label:has(input:checked){background:var(--terracota);border-color:var(--terracota);color:var(--blanco)}
+  .opciones input{accent-color:var(--terracota)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem}
+  .check input{margin-top:5px;accent-color:var(--terracota)}
+  form .btn{width:100%;justify-content:center;font-size:1.05rem;padding:18px}
+  .form-ok{background:var(--crema);border-radius:28px;padding:48px 34px;box-shadow:var(--sombra);text-align:center}
+  .form-ok .ok-ico{width:64px;height:64px;border-radius:50%;background:var(--terracota);color:var(--blanco);font-size:1.8rem;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+  .form-ok h3{font-size:1.8rem;margin-bottom:10px}
+  .form-ok p{color:var(--texto-suave)}
+  .form-ok .mano{margin-top:14px}
+  .form-nota{text-align:center;font-size:.85rem;color:var(--texto-suave);margin-top:14px}
+
+  /* FOOTER */
+  footer{background:var(--texto);color:#D9C9BE;padding:56px 0 40px;font-size:.92rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+  footer .grande{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.6rem;color:var(--crema);margin-bottom:10px;max-width:420px;line-height:1.25}
+  footer a{color:#D9C9BE;text-decoration:none;margin-right:18px}
+  footer a:hover{color:var(--melocoton)}
+  footer a.ig{display:inline-flex;align-items:center;gap:6px}
+  footer .logo{color:var(--crema)}
+
+  /* MÓVIL */
+  @media (max-width:880px){
+    section{padding:64px 0}
+    .hero{padding:36px 0 70px}
+    .hero .wrap,.sobre .wrap,.form-grid{grid-template-columns:1fr;gap:44px}
+    .marco{margin:0 auto;max-width:330px}
+    .chapa.c1{left:-14px}
+    .chapa.c2{right:-10px}
+    .sello{right:-6px;width:96px;height:96px;font-size:1.1rem}
+    .pilares,.pasos,.packs,.sino-grid{grid-template-columns:1fr}
+    .pasos::before{display:none}
+    .pack.destacado,.pack.destacado:hover{transform:none}
+    .packs{gap:28px}
+    .burbuja{max-width:90%}
+    form{padding:26px 22px}
+    .fila{grid-template-columns:1fr}
+    .duo{padding:28px 24px}
+    .despues{position:static}
+    nav .btn{display:none}
+  }
+
+  /* === OPCIÓN B: MARRÓN CHOCOLATE === */
+  .aviso{background:linear-gradient(90deg,#3B2A22 0%,#4A3226 50%,#3B2A22 100%);color:var(--crema)}
+  .aviso .tag{background:var(--melocoton);color:var(--choco)}
+  .aviso .punto{background:var(--choco)}
+  .aviso .texto strong{border-bottom-color:var(--melocoton)}
+  .aviso .bolas span{border-color:var(--melocoton)}
+  @keyframes enciende{0%,60%,100%{background:transparent;transform:scale(1)}20%,40%{background:var(--melocoton);transform:scale(1.15)}}
+  .aviso a{background:var(--melocoton);color:var(--choco)}
+  .aviso a:hover{background:var(--blanco)}
+  .aviso::before{background:linear-gradient(90deg,transparent,rgba(242,196,168,.18),transparent)}
+  .cinta{background:var(--choco);color:var(--crema)}
+  .cinta-track span::after{color:var(--melocoton)}
+  .pack.destacado .pack-cab{background:linear-gradient(135deg,#3B2A22,#5A3E30)}
+  .pack.destacado .pack-cab .lema{color:var(--melocoton)}
+  .pack.destacado .etiqueta{background:var(--melocoton);color:var(--choco)}
+  .pack.destacado{outline-color:var(--choco)}
+  .fundadoras{background:linear-gradient(135deg,#3B2A22 0%,#4A3226 100%)}
+  .fundadoras::before,.fundadoras::after{border-color:rgba(242,196,168,.18)}
+  .fundadoras .eyebrow{background:rgba(242,196,168,.18);color:var(--melocoton)}
+  .fundadoras strong{color:var(--melocoton);background:rgba(242,196,168,.12)}
+  .plaza{border-color:rgba(242,196,168,.7);color:var(--melocoton)}
+  .fundadoras .btn{background:var(--melocoton);color:var(--choco)}
+  .fundadoras .btn:hover{background:var(--blanco);color:var(--choco)}
+</style>
+</head>
+<body>
+
+<!-- ============ AVISO PLAZAS ============ -->
+<div class="aviso">
+  <div class="wrap">
+    <span class="tag"><span class="punto" aria-hidden="true"></span>Plazas fundadoras</span>
+    <span class="texto" aria-live="polite">
+      <span class="msg activo">Solo <strong>5 plazas</strong> con un precio muy especial</span>
+      <span class="msg">A cambio, me ayudas a <strong>mejorar el programa</strong> con tu opinión</span>
+      <span class="msg">El mismo acompañamiento completo, <strong>sin recortes</strong></span>
+      <span class="msg">Cuando se cubran las 5, <strong>vuelve el precio normal</strong></span>
+    </span>
+    <span class="bolas" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+    <a href="#fundadoras">Quiero una <span class="fl">→</span></a>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">ALICE <span>MOLTÓ</span></a>
+    <a href="#contacto" class="btn">Quiero que me llames</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="revela">
+      <span class="eyebrow">Reto «Esta vez sí»</span>
+      <h1>El reto para mujeres que siempre lo dejan en la segunda semana: <em class="acento titular-acento"><span class="subrayado">esta vez sí, llegas&nbsp;al&nbsp;final.</span></em></h1>
+      <p class="sub">Entreno y hábitos online para mujeres que van a tope con la vida y quieren cuidarse sin que sea otra obligación.</p>
+      <div class="acciones">
+        <a href="#contacto" class="btn">Quiero que me llames <span class="flecha">→</span></a>
+        <div class="nota">
+          <div class="nota-item"><span class="nota-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span><span><strong>1 minuto</strong> para rellenar un formulario corto</span></div>
+          <div class="nota-item"><span class="nota-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><strong>Te llamo yo</strong>, el día y la hora que te vengan bien</span></div>
+          <div class="nota-item"><span class="nota-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Sin compromiso</strong>: si no te encaja, no pasa nada</span></div>
+        </div>
+      </div>
+      <div class="confianza">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>En casa o en el gym</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Sin dietas imposibles</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>100% online</span>
+      </div>
+    </div>
+
+    <div class="marco revela">
+      <!-- FOTO PRINCIPAL: súbela a GitHub como "foto-hero.jpg" y cambia la línea de abajo por:
+           <div class="foto"><img src="foto-hero.jpg" alt="Alice Moltó, entrenadora"></div> -->
+      <div class="foto"><img src="foto-hero.jpg" alt="Alice Moltó, entrenadora personal" width="900" height="1125"></div>
+      <div class="chapa c1">
+        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+        <span>Programas de 6 semanas<small>con principio y final</small></span>
+      </div>
+      <div class="chapa c2">
+        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <span>No vas sola<small>seguimiento continuo conmigo</small></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CINTA ============ -->
+<div class="cinta" aria-hidden="true">
+  <div class="cinta-track">
+    <span>Hábitos pequeños</span><span>Entreno en casa o en el gym</span><span>Sin dietas imposibles</span><span>Esta vez llegas al final</span><span>Hecho para tu vida real</span>
+    <span>Hábitos pequeños</span><span>Entreno en casa o en el gym</span><span>Sin dietas imposibles</span><span>Esta vez llegas al final</span><span>Hecho para tu vida real</span>
+  </div>
+</div>
+
+<!-- ============ TE SUENA ============ -->
+<section class="suena">
+  <div class="wrap">
+    <div class="cabecera revela">
+      <span class="eyebrow">¿Te suena?</span>
+      <h2>Seguro que alguna de estas <em class="acento">la has dicho tú</em></h2>
+    </div>
+    <div class="chat">
+      <div class="burbuja izq revela">“Empiezo el lunes con todas las ganas y el jueves ya lo he dejado.”<span class="hora">lunes · 07:12</span></div>
+      <div class="burbuja der revela">“Entre el trabajo, la casa y los niños, no tengo ni una hora para mí.”<span class="hora">martes · 22:40</span></div>
+      <div class="burbuja izq revela">“He probado mil cosas y ninguna me dura más de dos semanas.”<span class="hora">miércoles · 13:05</span></div>
+      <div class="burbuja der revela">“Sé lo que tendría que hacer, pero no consigo hacerlo.”<span class="hora">jueves · 21:18</span></div>
+      <div class="burbuja izq revela">“Me he olvidado de cuidarme y ya no sé ni por dónde empezar.”<span class="hora">viernes · 23:51</span></div>
+      <div class="burbuja der revela">“Es que no tengo ganas de nada…”<span class="hora">domingo · 18:30</span></div>
+    </div>
+    <p class="remate revela"><em>Solo te falta un plan que quepa en tu vida.</em></p>
+  </div>
+</section>
+
+<!-- ============ SOBRE MÍ ============ -->
+<section class="sobre">
+  <div class="wrap">
+    <div class="marco revela">
+      <!-- FOTO SOBRE MÍ: súbela como "foto-sobre-mi.jpg" (puede ser la misma que la del principio)
+           y cambia la línea de abajo por:
+           <div class="foto"><img src="foto-sobre-mi.jpg" alt="Alice Moltó"></div> -->
+      <div class="foto"><img src="foto-sobre-mi.jpg" alt="Alice Moltó" width="900" height="1125" loading="lazy"></div>
+      <div class="sello">entrenadora<br>personal</div>
+    </div>
+
+    <div class="revela">
+      <span class="eyebrow">Sobre mí</span>
+      <h2>Hola, soy <em class="acento">Alice</em></h2>
+      <!-- BORRADOR: cámbialo por tu propio texto si lo prefieres -->
+      <p class="destacada">Años en entrenamiento personal me enseñaron que cuidarte va más allá del gimnasio.</p>
+      <p>He visto a muchas mujeres empezar con todas las ganas y dejarlo a las dos semanas. No por vagas, sino porque el plan que tenían no cabía en su vida: el trabajo, la casa, los niños y, al final del día, cero energía.</p>
+      <p>Así que trabajo al revés. Primero miro cómo es tu día y después hacemos que el entreno y los hábitos encajen en él, no al contrario.</p>
+      <p>No te voy a prometer perder diez kilos en un mes. Te prometo un plan que puedas mantener.</p>
+      <p class="firma">Alice</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POR QUÉ ESTA VEZ SÍ ============ -->
+<section style="background:var(--blanco)">
+  <div class="wrap">
+    <div class="cabecera revela">
+      <span class="eyebrow">¿Por qué esta vez sí?</span>
+      <h2>Porque vamos a hacerlo <em class="acento">juntas</em></h2>
+      <p>Lo que no cabe en tu día a día, no dura. Así que empezamos por tu día a día.</p>
+    </div>
+    <div class="pilares">
+      <div class="pilar revela">
+        <span class="num">01</span>
+        <div class="icono"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6F8560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8z"/><path d="M12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg></div>
+        <h3>Hábitos pequeños</h3>
+        <p>Cambios que puedes hacer con poco tiempo y que se mantienen cuando la semana se complica.</p>
+      </div>
+      <div class="pilar revela">
+        <span class="num">02</span>
+        <div class="icono"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M2 5v6M4 5v6M3 11v9M22 5c-2 0-2 3-2 6h2v9"/></svg></div>
+        <h3>Sin dietas imposibles</h3>
+        <p>Nada de prohibir el pan ni de contar cada caloría. Hábitos de alimentación que puedes sostener.</p>
+      </div>
+      <div class="pilar revela">
+        <span class="num">03</span>
+        <div class="icono"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3B2A22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+        <h3>No vas sola</h3>
+        <p>Estoy contigo durante el proceso, sobre todo en la semana en la que normalmente lo dejarías.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO FUNCIONA ============ -->
+<section class="pasos-sec">
+  <div class="wrap">
+    <div class="cabecera revela">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2>Tres pasos <em class="acento">y empiezas</em></h2>
+    </div>
+    <div class="pasos">
+      <div class="paso revela">
+        <div class="circ">1</div>
+        <h3>Rellenas el formulario</h3>
+        <p>Un minuto. Me cuentas qué te cuesta y cuándo te viene bien que te llame.</p>
+      </div>
+      <div class="paso revela">
+        <div class="circ">2</div>
+        <h3>Te llamo</h3>
+        <p>Hablamos de tu día a día y vemos qué pack encaja contigo. Sin compromiso.</p>
+      </div>
+      <div class="paso revela">
+        <div class="circ">3</div>
+        <h3>Empiezas</h3>
+        <p>Te preparo tu plan y arrancamos. Desde casa o desde el gimnasio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PACKS ============ -->
+<section id="packs">
+  <div class="wrap">
+    <div class="cabecera revela">
+      <span class="eyebrow">Los packs</span>
+      <h2>Elige cuánto <em class="acento">te acompaño</em></h2>
+      <p>Todos son online y se adaptan a ti. Si no sabes cuál es el tuyo, lo vemos en la llamada.</p>
+    </div>
+
+    <div class="packs">
+      <!-- PACK ENTRENO -->
+      <div class="pack revela">
+        <div class="pack-cab">
+          <h3>Pack Entreno</h3>
+          <p class="lema">Te doy el plan.</p>
+        </div>
+        <div class="pack-cuerpo">
+          <p class="para">Para ti si sabes organizarte y solo necesitas saber qué entrenar.</p>
+          <span class="formato">Mensual · sin permanencia</span>
+          <ul>
+            <li>Llamada inicial para ver tu objetivo y tu material</li>
+            <li>Plan de entrenamiento según tu objetivo</li>
+            <li>En casa o en el gimnasio</li>
+            <li>Vídeos de cada ejercicio</li>
+            <li>Ajuste del plan una vez al mes</li>
+            <li>Dudas por WhatsApp</li>
+          </ul>
+          <a href="#contacto" class="btn btn-sec" data-pack="Pack Entreno">Quiero este</a>
+        </div>
+      </div>
+
+      <!-- PACK HÁBITOS -->
+      <div class="pack destacado revela">
+        <div class="pack-cab">
+          <span class="etiqueta">★ El más elegido</span>
+          <h3>Pack Hábitos</h3>
+          <p class="lema">Te ayudo a crear el hábito.</p>
+        </div>
+        <div class="pack-cuerpo">
+          <p class="para">Para ti si siempre lo dejas y necesitas que todo encaje en tu día a día.</p>
+          <span class="formato">Programa de 6 semanas</span>
+          <ul>
+            <li>Llamada inicial de 45 min: tu rutina, tus horarios y qué te ha fallado antes</li>
+            <li>Plan de entrenamiento adaptado a tu tiempo real</li>
+            <li>Vídeos de cada ejercicio</li>
+            <li class="extra">Rutina diaria de hábitos hecha a partir de tu día a día</li>
+            <li class="extra">Hábitos de alimentación (sin dieta)</li>
+            <li>Ajustes del plan cada 2 semanas</li>
+            <li>Check-in semanal por WhatsApp</li>
+            <li>Videollamada a mitad de programa</li>
+            <li>Revisión final y siguiente paso</li>
+          </ul>
+          <a href="#contacto" class="btn" data-pack="Pack Hábitos">Quiero este <span class="flecha">→</span></a>
+        </div>
+      </div>
+
+      <!-- PACK CONSTANCIA -->
+      <div class="pack revela">
+        <div class="pack-cab">
+          <h3>Pack Constancia</h3>
+          <p class="lema">Te lo organizo todo y no lo dejas.</p>
+        </div>
+        <div class="pack-cuerpo">
+          <p class="para">Para ti si viajas mucho, tu agenda cambia cada semana o no tienes tiempo ni cabeza para organizarte.</p>
+          <span class="formato">6 semanas + 6 de mantenimiento incluidas</span>
+          <div class="domingo">
+            <p class="domingo-titulo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8693F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Cada domingo planificamos tu semana</p>
+            <p>Según lo que tengas esa semana: viajes, cenas, turnos, cumpleaños, una semana con los niños enfermos… Tú me cuentas tus planes y yo te encajo los entrenos y los hábitos donde caben de verdad. Con lista de la compra orientativa y plan B por si algo se tuerce.</p>
+          </div>
+          <ul>
+            <li>Todo lo del Pack Hábitos</li>
+            <li>Llamada inicial de 60 min + cuestionario previo</li>
+            <li class="extra">Tu semana planificada cada domingo, adaptada a tus planes</li>
+            <li class="extra">6 semanas de mantenimiento incluidas</li>
+            <li>Ajustes del plan cada semana</li>
+            <li>Videollamada cada 2 semanas</li>
+            <li>Plazas limitadas cada mes</li>
+          </ul>
+          <a href="#contacto" class="btn btn-sec" data-pack="Pack Constancia">Quiero este</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- DÚO -->
+    <div class="duo revela">
+      <div style="position:relative;z-index:1">
+        <span class="mano">¿te cuesta empezar sola?</span>
+        <h3>Hazlo con una amiga.</h3>
+        <p><strong>Pack Hábitos Dúo:</strong> el Pack Hábitos para dos, cada una con su plan, más un grupo de WhatsApp a tres, hábitos compartidos y un reto semanal juntas. Con amiga, hermana, madre o compañera de trabajo.</p>
+      </div>
+      <a href="#contacto" class="btn" data-pack="Pack Hábitos Dúo">Lo queremos <span class="flecha">→</span></a>
+    </div>
+
+    <p class="packs-nota">¿Terminas tu programa y quieres seguir? Tienes un mantenimiento mensual para que no se pierda lo conseguido.</p>
+  </div>
+</section>
+
+<!-- ============ PLAZAS FUNDADORAS ============ -->
+<section class="fundadoras" id="fundadoras">
+  <div class="wrap revela" style="position:relative;z-index:1">
+    <span class="eyebrow">Plazas fundadoras</span>
+    <h2>Las 5 primeras</h2>
+    <div class="plazas" aria-hidden="true">
+      <span class="plaza">1</span><span class="plaza">2</span><span class="plaza">3</span><span class="plaza">4</span><span class="plaza">5</span>
+    </div>
+    <p>Estoy abriendo las <strong>5 primeras plazas</strong> con un <strong>precio muy especial</strong>. A cambio, me ayudas a mejorar el programa con tu opinión sincera.</p>
+    <a href="#contacto" class="btn">Quiero una plaza <span class="flecha">→</span></a>
+  </div>
+</section>
+
+<!-- ============ PARA QUIÉN SÍ / NO ============ -->
+<section class="sino">
+  <div class="wrap">
+    <div class="cabecera revela">
+      <span class="eyebrow">Para que no perdamos el tiempo</span>
+      <h2>¿Es <em class="acento">para ti</em>?</h2>
+    </div>
+    <div class="sino-grid">
+      <div class="caja si revela">
+        <h3><span class="bola">✓</span>Es para ti si…</h3>
+        <ul>
+          <li>Quieres algo que te dure, no un mes milagro</li>
+          <li>Tienes poco tiempo y mucho lío</li>
+          <li>Ya lo has intentado sola y siempre lo dejas</li>
+          <li>Quieres entrenar en casa o en el gimnasio sin ir perdida</li>
+          <li>Te apetece sentirte mejor, no solo verte distinta</li>
+        </ul>
+      </div>
+      <div class="caja no revela">
+        <h3><span class="bola">✕</span>No es para ti si…</h3>
+        <ul>
+          <li>Buscas perder 10 kilos en un mes</li>
+          <li>Quieres una dieta cerrada con menús y gramos</li>
+          <li>Esperas resultados sin cambiar nada de tu rutina</li>
+          <li>Prefieres una app y no quieres hablar con nadie</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section>
+  <div class="wrap">
+    <div class="cabecera revela">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Lo que suelen <em class="acento">preguntarme</em></h2>
+    </div>
+    <div class="faq revela">
+      <details>
+        <summary>¿Necesito material o ir al gimnasio?</summary>
+        <p>No. Puedes entrenar en casa con poco o ningún material, o en el gimnasio si ya vas. Lo adaptamos a lo que tengas.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto tiempo al día me va a llevar?</summary>
+        <p>Depende de tu día a día, y precisamente eso es lo que miramos en la llamada. La idea es que quepa en tu vida, no que tengas que reorganizarla entera.</p>
+      </details>
+      <details>
+        <summary>¿Y si me pierdo una semana?</summary>
+        <p>Pasa. Para eso estoy: ajustamos el plan y seguimos. En los programas puedes hacer una pausa de hasta 7 días si te surge algo.</p>
+      </details>
+      <details>
+        <summary>¿Me haces una dieta?</summary>
+        <p>No. Te ayudo con hábitos de alimentación (organización, compra, cómo montar tus comidas) sin menús cerrados ni gramos. Si necesitas un plan de dieta, te derivo a un/a dietista-nutricionista.</p>
+      </details>
+      <details>
+        <summary>¿Cómo es la llamada?</summary>
+        <p>Unos 15 minutos por teléfono. Me cuentas cómo es tu día y qué te ha fallado otras veces, te explico qué pack encaja contigo y te digo el precio. Sin compromiso.</p>
+      </details>
+      <details>
+        <summary>¿Es todo online?</summary>
+        <p>Sí. Plan, vídeos, WhatsApp y videollamadas. Puedes estar en cualquier sitio.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMULARIO ============ -->
+<section class="form-sec" id="contacto">
+  <div class="wrap">
+    <div class="cabecera revela">
+      <span class="eyebrow">Hablemos</span>
+      <h2>Déjame tus datos <em class="acento">y te llamo</em></h2>
+    </div>
+
+    <div class="form-grid">
+      <div class="despues revela">
+        <h3>Qué pasa después</h3>
+        <ol>
+          <li><strong>Me llega tu mensaje</strong>Lo leo yo, no un robot.</li>
+          <li><strong>Te llamo cuando me digas</strong>Unos 15 minutos, sin compromiso.</li>
+          <li><strong>Vemos qué te encaja</strong>Y si te apetece, empezamos.</li>
+        </ol>
+        <span class="mano">esta vez sí ✦</span>
+      </div>
+
+      <!-- Formulario conectado a Brevo (lista "Leads servicios"). Se envía en segundo plano a un iframe oculto. -->
+      <iframe name="brevo_envio" id="brevo_envio" title="Envío del formulario" style="display:none" aria-hidden="true"></iframe>
+      <form id="form-contacto" method="POST" action="https://9b90e017.sibforms.com/serve/MUIFAHZF3AOJBa8ZsnIh5T5IOflvx5ON_I3sOHPp9rRyKsXDEtOWYQqrFi_w6JQcc-aMUbHFm4BJFtNXC8kjWj4X3FNx3PucsITwPuGlRngMHg_CAUyun-FizVYTTubeC3M9KSTPRO80k5syzVZevct4-kFf4YKj-aFCnz4fJaOPqD54W45j4a26RDN5aePEa5nZC9-bAxZYTdyRyA==" target="brevo_envio" class="revela">
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="NOMBRE" required autocomplete="given-name">
+        </div>
+        <div class="fila">
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="TELEFONO" required autocomplete="tel" placeholder="600 000 000">
+          </div>
+          <div class="campo">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="EMAIL" required autocomplete="email">
+          </div>
+        </div>
+        <div class="campo">
+          <label for="pack">¿Qué pack te interesa?</label>
+          <select id="pack" name="PACK" required>
+            <option value="No lo sé">No lo sé, ayúdame a elegir</option>
+            <option value="Pack Entreno">Pack Entreno</option>
+            <option value="Pack Hábitos">Pack Hábitos</option>
+            <option value="Pack Hábitos Dúo">Pack Hábitos Dúo (con una amiga)</option>
+            <option value="Pack Constancia">Pack Constancia</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="obstaculo">¿Qué es lo que más te cuesta? <span class="ayuda">(una frase vale)</span></label>
+          <textarea id="obstaculo" name="OBSTACULO" placeholder="Ej.: empiezo con ganas pero a la segunda semana lo dejo"></textarea>
+        </div>
+        <div class="campo">
+          <label>¿Cuándo te viene mejor que te llame?</label>
+          <div class="opciones">
+            <label><input type="radio" name="HORARIO" value="Mañanas" required> Mañanas</label>
+            <label><input type="radio" name="HORARIO" value="Tardes"> Tardes</label>
+            <label><input type="radio" name="HORARIO" value="Sábados"> Sábados</label>
+          </div>
+        </div>
+        <div class="campo">
+          <label>¿Estás dispuesta a invertir en ti en los próximos 30 días?</label>
+          <div class="opciones">
+            <label><input type="radio" name="INVERTIR" value="Sí" required> Sí, quiero empezar</label>
+            <label><input type="radio" name="INVERTIR" value="Informarme"> Quiero informarme primero</label>
+          </div>
+        </div>
+        <div class="campo">
+          <label class="check">
+            <input type="checkbox" id="privacidad" required>
+            <span>He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>. Usaré tus datos solo para llamarte y contarte los packs.</span>
+          </label>
+        </div>
+        <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+        <input type="hidden" name="locale" value="es">
+        <input type="hidden" name="html_type" value="simple">
+        <button type="submit" class="btn" id="btn-enviar">Quiero que me llames <span class="flecha">→</span></button>
+        <p class="form-nota">Te llamo yo. Sin compromiso y sin spam.</p>
+      </form>
+      <div id="form-ok" class="form-ok" hidden>
+        <div class="ok-ico" aria-hidden="true">✓</div>
+        <h3>¡Recibido!</h3>
+        <p>Gracias por escribirme. Te llamo en el horario que me has dicho para que hablemos con calma.</p>
+        <p class="mano">esta vez sí ✦</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="news" hidden>
+  <div class="wrap revela">
+    <p class="linea">Newsletter</p>
+    <h2>¿Quieres enterarte <em>de todo?</em></h2>
+    <p class="texto">Suscríbete y te escribo una vez por semana: hábitos, entreno y cosas que funcionan de verdad en una vida con prisa.</p>
+    <!-- CONEXIÓN NEWSLETTER: pega en action la URL del formulario de Brevo de la newsletter -->
+    <iframe name="brevo_news" title="Envío newsletter" style="display:none" aria-hidden="true"></iframe>
+    <form class="news-form" id="news-form" method="POST" action="PEGA_AQUI_URL_NEWSLETTER" target="brevo_news">
+      <input type="email" name="EMAIL" required placeholder="Tu email" autocomplete="email" aria-label="Tu email">
+      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+      <input type="hidden" name="locale" value="es">
+      <input type="hidden" name="html_type" value="simple">
+      <button type="submit">Suscribirme →</button>
+    </form>
+    <p class="news-ok" id="news-ok" hidden>¡Hecho! Mira tu bandeja de entrada ✦</p>
+    <p class="legal">Al suscribirte aceptas la <a href="privacidad.html" target="_blank">política de privacidad</a>.</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="grande">Cuidarte no debería ser otra obligación.</p>
+      <a href="#" class="logo">ALICE MOLTÓ</a>
+    </div>
+    <div>
+            <p style="margin-bottom:10px">
+        <a href="https://www.instagram.com/alice__molto/" target="_blank" rel="noopener" class="ig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@alice__molto</a>
+        <a href="mailto:hola@alicemolto.com">hola@alicemolto.com</a>
+      </p>
+      <p>
+        <!-- Estas páginas tienes que crearlas -->
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="cookies.html">Cookies</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Al pulsar "Quiero este" en un pack, se marca ese pack en el formulario
+  document.querySelectorAll('[data-pack]').forEach(function(boton){
+    boton.addEventListener('click', function(){
+      var select = document.getElementById('pack');
+      if (select) select.value = boton.getAttribute('data-pack');
+    });
+  });
+
+  // Animación suave al aparecer cada bloque
+  var elementos = document.querySelectorAll('.revela');
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, {threshold: 0.12});
+    elementos.forEach(function(el){ obs.observe(el); });
+  } else {
+    elementos.forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  // Barra de arriba: mensajes que van cambiando
+  (function(){
+    var msgs = document.querySelectorAll('.aviso .msg');
+    if (msgs.length < 2) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var i = 0;
+    setInterval(function(){
+      msgs[i].classList.remove('activo');
+      i = (i + 1) % msgs.length;
+      msgs[i].classList.add('activo');
+    }, 3500);
+  })();
+
+  // Envío del formulario a Brevo y mensaje de confirmación
+  (function(){
+    var form = document.getElementById('form-contacto');
+    var ok = document.getElementById('form-ok');
+    var btn = document.getElementById('btn-enviar');
+    if (!form || !ok) return;
+    form.addEventListener('submit', function(){
+      btn.disabled = true;
+      btn.firstChild.textContent = 'Enviando… ';
+      setTimeout(function(){
+        form.hidden = true;
+        ok.hidden = false;
+        ok.scrollIntoView({behavior:'smooth', block:'center'});
+      }, 1200);
+    });
+  })();
+
+  // Newsletter
+  (function(){
+    var f = document.getElementById('news-form'), ok = document.getElementById('news-ok');
+    if (!f || !ok) return;
+    f.addEventListener('submit', function(){
+      setTimeout(function(){ f.hidden = true; ok.hidden = false; }, 900);
+    });
+  })();
+</script>
+</body>
+</html>
