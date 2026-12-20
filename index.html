@@ -379,6 +379,43 @@
   .precio .cifra small{font-family:'Manrope',sans-serif;font-size:.85rem;font-weight:600;color:var(--texto-suave);margin-left:4px}
   .precio .despues{font-size:.9rem;font-weight:600;color:var(--texto-suave);margin-top:4px}
   .precio .cond{font-size:.85rem;color:var(--texto-suave);margin-top:6px;line-height:1.45}
+  /* LO QUE RECIBES */
+  .recibes{background:var(--blanco)}
+  .rx{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:980px;margin:0 auto}
+  .rx-fig{display:flex;flex-direction:column}
+  .rx-tel{background:var(--crema);border:8px solid var(--texto);border-radius:38px;padding:26px 16px;height:470px;overflow:hidden}
+  .rx-t{font-family:'DM Serif Display',Georgia,serif;font-size:1.45rem;line-height:1.15}
+  .rx-s{font-size:.84rem;color:var(--texto-suave);margin:3px 0 14px}
+  .rx-f{display:flex;align-items:center;gap:11px;background:var(--blanco);border-radius:13px;padding:10px;margin-bottom:9px;line-height:1.3}
+  .rx-f b{display:block;font-size:.9rem}
+  .rx-f small{font-size:.78rem;color:var(--texto-suave)}
+  .rx-i{width:34px;height:34px;border-radius:10px;background:var(--melocoton);color:var(--choco);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0}
+  .rx-i.on{border-radius:50%;background:var(--choco);color:var(--blanco)}
+  .rx-i.off{border-radius:50%;background:var(--blanco);border:2px solid var(--arena)}
+  .rx-m{padding:10px 13px;border-radius:16px;font-size:.88rem;line-height:1.42;margin-bottom:10px;width:fit-content;max-width:88%}
+  .rx-m.yo{background:var(--blanco);border-bottom-left-radius:4px}
+  .rx-m.ella{background:var(--melocoton-suave);margin-left:auto;border-bottom-right-radius:4px}
+  .rx figcaption{text-align:center;margin-top:18px;color:var(--texto-suave);font-size:.95rem}
+  .rx figcaption strong{display:block;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.35rem;color:var(--texto)}
+  .rx-nota{text-align:center;color:var(--texto-suave);font-size:.9rem;max-width:640px;margin:34px auto 0}
+  @media (max-width:880px){.rx{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px 12px}.rx-fig{flex:0 0 min(78%,290px);scroll-snap-align:center}}
+
+  /* TABLA COMPARATIVA */
+  .compara{margin-top:64px;max-width:900px;margin-left:auto;margin-right:auto}
+  .compara h3{text-align:center;font-size:clamp(1.5rem,3.4vw,2rem);margin-bottom:24px}
+  .compara table{width:100%;border-collapse:separate;border-spacing:0;background:var(--blanco);border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);table-layout:fixed}
+  .compara th,.compara td{padding:14px 12px;text-align:center;font-size:.95rem;border-bottom:1px solid var(--borde);vertical-align:middle;line-height:1.35}
+  .compara tr:last-child th,.compara tr:last-child td{border-bottom:none}
+  .compara thead th{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.1rem;background:var(--crema-2)}
+  .compara tbody th{text-align:left;font-weight:600;padding-left:22px}
+  .compara col:first-child{width:34%}
+  .compara .rec{background:var(--melocoton-suave)}
+  .compara thead .rec{background:var(--choco);color:var(--crema)}
+  .compara .eur td{font-family:'DM Serif Display',Georgia,serif;font-size:1.35rem;color:var(--choco)}
+  .compara .eur small{display:block;font-family:'Manrope',sans-serif;font-size:.75rem;color:var(--texto-suave)}
+  .compara .si{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--choco);color:var(--blanco);align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+  .compara .no{color:#8A7468}
+  @media (max-width:600px){.compara th,.compara td{padding:11px 5px;font-size:.8rem}.compara thead th{font-size:.86rem}.compara tbody th{padding-left:12px}.compara .eur td{font-size:1.1rem}.compara col:first-child{width:33%}}
   .cabecera p.packs-lanz{margin-top:10px;font-size:.98rem}
 </style>
 </head>
@@ -552,6 +589,56 @@
   </div>
 </section>
 
+<!-- ============ LO QUE RECIBES ============ -->
+<section class="recibes">
+  <div class="wrap">
+    <div class="cabecera revela">
+      <span class="eyebrow">Por dentro</span>
+      <h2>Esto es lo que <em class="acento">recibes</em></h2>
+      <p>Todo en el móvil, claro y a mano. Abres, ves qué toca hoy y lo haces.</p>
+    </div>
+    <div class="rx revela" tabindex="0" role="group" aria-label="Ejemplos de lo que recibes">
+      <figure class="rx-fig">
+        <div class="rx-tel">
+          <p class="rx-t">Martes · Pierna</p>
+          <p class="rx-s">40 min · en casa</p>
+          <div class="rx-f"><span class="rx-i">▶</span><div><b>Sentadilla goblet</b><small>3 × 10 · ver vídeo</small></div></div>
+          <div class="rx-f"><span class="rx-i">▶</span><div><b>Peso muerto rumano</b><small>3 × 10 · ver vídeo</small></div></div>
+          <div class="rx-f"><span class="rx-i">▶</span><div><b>Zancada inversa</b><small>3 × 8 por pierna · ver vídeo</small></div></div>
+          <div class="rx-f"><span class="rx-i">▶</span><div><b>Puente de glúteo</b><small>3 × 12 · ver vídeo</small></div></div>
+          <div class="rx-f"><span class="rx-i">▶</span><div><b>Plancha lateral</b><small>3 × 20 s por lado · ver vídeo</small></div></div>
+        </div>
+        <figcaption><strong>Tu entreno</strong>Sabes qué hacer cada día.</figcaption>
+      </figure>
+      <figure class="rx-fig">
+        <div class="rx-tel">
+          <p class="rx-t">Hoy</p>
+          <p class="rx-s">Llevas 4 días esta semana</p>
+          <div class="rx-f"><span class="rx-i on">✓</span><div><b>Moverme</b><small>10 minutos ya cuentan</small></div></div>
+          <div class="rx-f"><span class="rx-i on">✓</span><div><b>Agua</b><small>La botella, a la vista</small></div></div>
+          <div class="rx-f"><span class="rx-i on">✓</span><div><b>Comer sentada</b><small>Sin móvil y sin prisas</small></div></div>
+          <div class="rx-f"><span class="rx-i off"></span><div><b>Tiempo para mí</b><small>Aunque sean 5 minutos</small></div></div>
+          <div class="rx-f"><span class="rx-i off"></span><div><b>Acostarme a mi hora</b><small>A las 23:00</small></div></div>
+        </div>
+        <figcaption><strong>Tus hábitos</strong>Pequeños, para que los mantengas.</figcaption>
+      </figure>
+      <figure class="rx-fig">
+        <div class="rx-tel">
+          <p class="rx-t">Check-in</p>
+          <p class="rx-s">WhatsApp · cada semana</p>
+          <p class="rx-m yo">¿Cómo ha ido la semana? 🙂</p>
+          <p class="rx-m ella">Bien, pero el jueves no pude. Tuve cena.</p>
+          <p class="rx-m yo">No pasa nada. Te paso ese entreno al sábado y lo dejamos en 25 minutos. ¿Te encaja?</p>
+          <p class="rx-m ella">¡Perfecto!</p>
+          <p class="rx-m yo">Pues hecho. Seguimos 💪</p>
+        </div>
+        <figcaption><strong>Tu seguimiento</strong>Hablas conmigo, no con un robot.</figcaption>
+      </figure>
+    </div>
+    <p class="rx-nota">Imágenes de ejemplo. El entreno va en todos los packs; los hábitos y el check-in semanal, en Entreno + Alimentación y en Viajes y Turnos.</p>
+  </div>
+</section>
+
 <!-- ============ PACKS ============ -->
 <section id="packs">
   <div class="wrap">
@@ -641,6 +728,29 @@
           <a href="#contacto" class="btn btn-sec" data-pack="Pack Viajes y Turnos">Quiero este</a>
         </div>
       </div>
+    </div>
+
+    <!-- TABLA COMPARATIVA -->
+    <div class="compara revela">
+      <h3>Compáralos <em class="acento">de un vistazo</em></h3>
+      <table>
+        <colgroup><col><col><col><col></colgroup>
+        <thead>
+          <tr><th scope="col" aria-label="Qué incluye"></th><th scope="col">Entreno</th><th scope="col" class="rec">Entreno + Alimen&shy;tación</th><th scope="col">Viajes y Turnos</th></tr>
+        </thead>
+        <tbody>
+          <tr class="eur"><th scope="row">Precio</th><td>39&nbsp;€<small>al mes</small></td><td class="rec">69&nbsp;€<small>al mes</small></td><td>99&nbsp;€<small>al mes</small></td></tr>
+          <tr><th scope="row">Plan de entrenamiento personalizado</th><td><span class="si" role="img" aria-label="Incluido">✓</span></td><td class="rec"><span class="si" role="img" aria-label="Incluido">✓</span></td><td><span class="si" role="img" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row">Vídeos de cada ejercicio</th><td><span class="si" role="img" aria-label="Incluido">✓</span></td><td class="rec"><span class="si" role="img" aria-label="Incluido">✓</span></td><td><span class="si" role="img" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row">Dudas por WhatsApp</th><td><span class="si" role="img" aria-label="Incluido">✓</span></td><td class="rec"><span class="si" role="img" aria-label="Incluido">✓</span></td><td><span class="si" role="img" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row">Hábitos de alimentación (sin dieta)</th><td><span class="no" role="img" aria-label="No incluido">—</span></td><td class="rec"><span class="si" role="img" aria-label="Incluido">✓</span></td><td><span class="si" role="img" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row">Rutina diaria de hábitos</th><td><span class="no" role="img" aria-label="No incluido">—</span></td><td class="rec"><span class="si" role="img" aria-label="Incluido">✓</span></td><td><span class="si" role="img" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row">Check-in por WhatsApp</th><td><span class="no" role="img" aria-label="No incluido">—</span></td><td class="rec">Cada semana</td><td>Cada semana</td></tr>
+          <tr><th scope="row">Ajustes del plan</th><td>1 vez al mes</td><td class="rec">Cada 2 semanas</td><td>Cada semana</td></tr>
+          <tr><th scope="row">Tu semana organizada cada domingo</th><td><span class="no" role="img" aria-label="No incluido">—</span></td><td class="rec"><span class="no" role="img" aria-label="No incluido">—</span></td><td><span class="si" role="img" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row">Videollamada</th><td><span class="no" role="img" aria-label="No incluido">—</span></td><td class="rec"><span class="no" role="img" aria-label="No incluido">—</span></td><td>Cada 2 semanas</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <p class="packs-nota">¿Dudas entre dos? Empieza por el más sencillo: <strong>puedes cambiar de pack de un mes a otro</strong>.</p>
