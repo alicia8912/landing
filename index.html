@@ -947,7 +947,6 @@
             <span>He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>. Usaré tus datos solo para llamarte y contarte los packs.</span>
           </label>
         </div>
-        <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
         <input type="hidden" name="locale" value="es">
         <input type="hidden" name="html_type" value="simple">
         <button type="submit" class="btn" id="btn-enviar">Quiero que me llames <span class="flecha">→</span></button>
@@ -973,7 +972,6 @@
     <iframe name="brevo_news" title="Envío newsletter" style="display:none" aria-hidden="true"></iframe>
     <form class="news-form" id="news-form" method="POST" action="https://9b90e017.sibforms.com/serve/MUIFACvV92-WSSNJjPLU_kSKYNujUfZUrOte2FiB0dJwbp9tBawMno7ZLzY4qD6ZkycWgrnf1usng6loHTdJ9jf9GTo_AZgwrLixoEKOJJAC2XuR5bEpGlSDbhFHDUXFxSxKnl12U6drVQM22MFIaJd4nPFGuH9puWf8icPOKQ2eLpy54X_xeNe9euo_RUdeyX11xK4Hy1a7BKPlPw==" target="brevo_news">
       <input type="email" name="EMAIL" required placeholder="Tu email" autocomplete="email" aria-label="Tu email">
-      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
       <input type="hidden" name="locale" value="es">
       <input type="hidden" name="html_type" value="simple">
       <button type="submit">Suscribirme →</button>
@@ -1041,20 +1039,40 @@
     }, 3500);
   })();
 
-  // Envío del formulario a Brevo y mensaje de confirmación
+  // Envía a Brevo y espera su respuesta: solo se da por bueno si Brevo lo acepta
+  function enviaBrevo(f){
+    return fetch(f.getAttribute('action') + '?isAjax=1', {method:'POST', body:new URLSearchParams(new FormData(f))})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if (!j.success) { var e = new Error('brevo'); e.campos = j.errors || {}; throw e; } });
+  }
+  function avisoBrevo(f, e){
+    var p = f.querySelector('.envio-mal');
+    if (!p) { p = document.createElement('p'); p.className = 'envio-mal'; p.setAttribute('role','alert'); p.style.cssText = 'margin:14px 0 0;padding:14px 18px;border-radius:14px;background:#FBF6F1;color:#8A2F1D;font-weight:600'; f.appendChild(p); }
+    p.textContent = e && e.campos && e.campos.EMAIL ? 'Revisa el email: no parece válido.' : 'No se ha podido enviar. Prueba otra vez o escríbeme a hola@alicemolto.com.';
+  }
+  function quitaAviso(f){ var p = f.querySelector('.envio-mal'); if (p) p.remove(); }
+
+  // Formulario de contacto
   (function(){
     var form = document.getElementById('form-contacto');
     var ok = document.getElementById('form-ok');
     var btn = document.getElementById('btn-enviar');
     if (!form || !ok) return;
-    form.addEventListener('submit', function(){
+    var texto = btn.firstChild.textContent;
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      quitaAviso(form);
       btn.disabled = true;
       btn.firstChild.textContent = 'Enviando… ';
-      setTimeout(function(){
+      enviaBrevo(form).then(function(){
         form.hidden = true;
         ok.hidden = false;
         ok.scrollIntoView({behavior:'smooth', block:'center'});
-      }, 1200);
+      }).catch(function(e){
+        btn.disabled = false;
+        btn.firstChild.textContent = texto;
+        avisoBrevo(form, e);
+      });
     });
   })();
 
@@ -1062,8 +1080,12 @@
   (function(){
     var f = document.getElementById('news-form'), ok = document.getElementById('news-ok');
     if (!f || !ok) return;
-    f.addEventListener('submit', function(){
-      setTimeout(function(){ f.hidden = true; ok.hidden = false; }, 900);
+    f.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      quitaAviso(f);
+      var b = f.querySelector('button'); b.disabled = true;
+      enviaBrevo(f).then(function(){ f.hidden = true; ok.hidden = false; })
+        .catch(function(e){ b.disabled = false; avisoBrevo(f, e); });
     });
   })();
 
