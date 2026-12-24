@@ -94,7 +94,7 @@ input[type=radio],input[type=checkbox]{width:22px;height:22px;flex:none;accent-c
         <label><input type="radio" id="i1" name="INVERTIR" value="Sí" required>Quiero empezar ya</label><label><input type="radio" id="i2" name="INVERTIR" value="Informarme">Prefiero informarme primero</label></div></fieldset>
       <div><label class="chk" for="llamar"><input type="checkbox" id="llamar" required><span>Quiero que Alicia me llame para comentar mi resultado y contarme sus packs.</span></label>
       <label class="chk" for="priv"><input type="checkbox" id="priv" required><span>He leído y acepto la <a href="https://alicemolto.com/privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label></div>
-      <input type="hidden" name="PACK" value="No lo sé"><input type="hidden" name="OBSTACULO" id="obs">
+      <input type="hidden" name="PACK" id="pack" value="Test"><input type="hidden" name="OBSTACULO" id="obs">
       <input type="hidden" name="locale" value="es"><input type="hidden" name="html_type" value="simple">
       <button class="btn" id="enviar">Quiero que me llames</button>
     </form>
@@ -162,10 +162,11 @@ $('f').onsubmit=e=>{
   // Brevo admite 200 caracteres por campo. Letras: T todo o nada, U la última, I improvisa, R en reserva (una por pregunta).
   const corta=(s,max)=>{const e=new TextEncoder();while(e.encode(s).length>max)s=[...s].slice(0,-1).join('');return s};
   const fecha=new Date().toLocaleString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  $('pack').value='Test: '+R[per][0];
   $('obs').value=corta(`TEST: ${R[per][0]} | Acepta llamada ${fecha} | Respuestas ${a.map((x,i)=>P[i][1][x][1]).join('')} | ${$('texto').value.replace(/\s+/g,' ').trim()||'(sin comentario)'}`,195);
   if(!REAL){
     e.preventDefault();
-    $('datos').replaceChildren(...[['Nombre','NOMBRE'],['Teléfono','TELEFONO'],['Email','EMAIL'],['Horario','HORARIO'],['Punto','INVERTIR'],['Test','OBSTACULO']].flatMap(([t,k])=>{const x=document.createElement('dt'),y=document.createElement('dd');x.textContent=t;y.textContent=new FormData($('f')).get(k);return[x,y]}));
+    $('datos').replaceChildren(...[['Nombre','NOMBRE'],['Teléfono','TELEFONO'],['Email','EMAIL'],['Horario','HORARIO'],['Punto','INVERTIR'],['Pack','PACK'],['Test','OBSTACULO']].flatMap(([t,k])=>{const x=document.createElement('dt'),y=document.createElement('dd');x.textContent=t;y.textContent=new FormData($('f')).get(k);return[x,y]}));
     $('demo').hidden=false;listo();return;
   }
   e.preventDefault();quitaAviso($('f'));
