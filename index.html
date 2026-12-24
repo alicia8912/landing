@@ -417,6 +417,20 @@
   .compara .no{color:#8A7468}
   @media (max-width:600px){.compara th,.compara td{padding:11px 5px;font-size:.8rem}.compara thead th{font-size:.86rem}.compara tbody th{padding-left:12px}.compara .eur td{font-size:1.1rem}.compara col:first-child{width:33%}}
   .cabecera p.packs-lanz{margin-top:10px;font-size:.98rem}
+
+  /* TEST */
+  .test-sec{background:var(--melocoton)}
+  .test-sec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+  .test-sec .texto{font-size:1.08rem}
+  .test-caja{background:var(--crema);border-radius:var(--radio);padding:30px;box-shadow:var(--sombra)}
+  .test-caja .num{color:var(--texto-suave);font-size:.92rem}
+  .test-caja h3{font-size:1.6rem;margin:6px 0 18px}
+  .test-ops{display:grid;gap:12px}
+  .test-ops a{display:flex;align-items:center;min-height:58px;padding:12px 20px;border:2px solid #E4D6CC;border-radius:16px;background:var(--blanco);color:var(--texto);text-decoration:none}
+  .test-ops a:focus-visible{outline:3px solid var(--terracota);outline-offset:2px}
+  @media (hover:hover){.test-ops a:hover{border-color:var(--choco);background:var(--melocoton-suave)}}
+  .hero .ir-test{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+  @media (max-width:880px){.test-sec .wrap{grid-template-columns:minmax(0,1fr);gap:26px}.test-caja{padding:24px 18px}}
 </style>
 </head>
 <body>
@@ -451,6 +465,7 @@
       <p class="sub">Entreno y hábitos online para mujeres que van a tope con la vida y quieren cuidarse sin que sea otra obligación.</p>
       <div class="acciones">
         <a href="#contacto" class="btn">Quiero que me llames <span class="flecha">→</span></a>
+        <a href="#test" class="ir-test">O haz antes el test: ¿por qué lo dejas?</a>
         <div class="nota">
           <div class="nota-item"><span class="nota-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B4535" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span><span><strong>1 minuto</strong> para rellenar un formulario corto</span></div>
           <div class="nota-item"><span class="nota-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B4535" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><strong>Te llamo yo</strong>, el día y la hora que te vengan bien</span></div>
@@ -504,6 +519,26 @@
       <div class="burbuja der revela">“Es que no tengo ganas de nada…”<span class="hora">domingo · 18:30</span></div>
     </div>
     <p class="remate revela"><em>Solo te falta un plan que quepa en tu vida.</em></p>
+  </div>
+</section>
+
+<!-- ============ TEST ============ -->
+<section class="test-sec" id="test">
+  <div class="wrap">
+    <div class="revela">
+      <h2>¿Por qué lo dejas siempre en la segunda semana?</h2>
+      <p class="texto">Ocho preguntas cortas. Al final sabrás qué te frena y por dónde empezar esta vez. Ves el resultado sin dejar ningún dato.</p>
+    </div>
+    <div class="test-caja revela">
+      <p class="num">Pregunta 1 de 8</p>
+      <h3>¿Cómo fue la última vez que lo dejaste?</h3>
+      <div class="test-ops">
+        <a href="test.html?r=0">Fallé un día y ya no volví</a>
+        <a href="test.html?r=1">Surgió algo de casa o del trabajo</a>
+        <a href="test.html?r=2">Se me fue olvidando</a>
+        <a href="test.html?r=3">No podía con mi alma</a>
+      </div>
+    </div>
   </div>
 </section>
 

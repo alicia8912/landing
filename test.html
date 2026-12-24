@@ -154,6 +154,9 @@ $('f').onsubmit=e=>{
   }
   $('enviar').disabled=true;$('enviar').textContent='Enviando…';setTimeout(listo,1500);
 };
+// Si viene de la portada (test.html?r=0..3), la primera pregunta ya está contestada.
+const m=location.search.match(/[?&]r=([0-3])(?:&|$)/);
+if(m){a[0]=+m[1];n=1}
 pinta();
 }
 </script>
