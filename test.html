@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test de la segunda semana</title>
+<meta name="description" content="Ocho preguntas para saber por qué lo dejas siempre en la segunda semana y por dónde empezar esta vez.">
+<meta name="claude:search" content="Test en español con ocho preguntas de una en una sobre por qué se abandonan los hábitos en la segunda semana. Al terminar muestra uno de cuatro perfiles, un primer hábito y un formulario para pedir una llamada. Diseño crema, melocotón y chocolate con dibujos de una luna, un vaso, una pesa, un cuenco y una taza. También: quiz, test de personalidad, captación de contactos.">
+<!--FUENTES--><link rel="stylesheet" href="fonts/fonts.css"><!--/FUENTES-->
+<style>
+:root{color-scheme:light;--crema:#FBF6F1;--melo:#F2C4A8;--suave:#F9E2D3;--choco:#4A3226;--osc:#2E211B;--texto:#3B2A22;--gris:#6E5A50;--borde:#E4D6CC}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--crema);color:var(--texto);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2:focus{outline:none}a{color:inherit}p{margin:0}[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #6B4535;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:100vh}
+.lado{background:var(--melo);padding:28px clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:24px;justify-content:space-between}
+.marca{font-weight:700;text-decoration:none;letter-spacing:.06em}
+h1{font-size:clamp(32px,4.4vw,52px);margin-bottom:12px}
+.balda{width:100%;height:auto;display:block}
+.balda g{transition:opacity .4s,transform .4s;transform-box:fill-box;transform-origin:bottom}
+.balda.fin g{opacity:.28}.balda.fin g.si{opacity:1;transform:scale(1.18)}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);min-height:0}.lado{padding:18px 20px 0;gap:14px}.balda{max-width:420px;margin:auto}}
+</style>
+<main>
+<section class="lado">
+  <a class="marca" href="https://alicemolto.com/">ALICE MOLTÓ</a>
+  <div><h1>¿Por qué lo dejas siempre en la segunda semana?</h1><p>Ocho preguntas cortas. Al final sabrás qué te frena y por dónde empezar esta vez.</p></div>
+  <svg class="balda" id="balda" viewBox="0 0 500 170" role="img" aria-label="Una balda con una luna, un vaso de agua, una pesa, un cuenco y una taza">
+    <rect y="150" width="500" height="20" rx="4" fill="#4A3226"/><rect y="150" width="500" height="5" rx="2" fill="#6B4535"/>
+    <g id="d-sueno"><path d="M66 58a46 46 0 1 0 30 80a40 40 0 0 1-30-80z" fill="#FBF6F1"/><rect x="40" y="143" width="50" height="7" rx="3" fill="#6B4535"/></g>
+    <g id="d-agua"><path d="M130 62h58l-7 88h-44z" fill="#FBF6F1"/><path d="M133 92h52l-4 58h-44z" fill="#C98F72"/><path d="M174 92h11l-4 58h-9z" fill="#B47A5E"/></g>
+    <g id="d-mover"><rect x="230" y="119" width="54" height="11" fill="#6E5A50"/><rect x="212" y="99" width="21" height="51" rx="6" fill="#4A3226"/><rect x="281" y="99" width="21" height="51" rx="6" fill="#4A3226"/><rect x="216" y="103" width="5" height="43" rx="2" fill="#8A7468"/><rect x="285" y="103" width="5" height="43" rx="2" fill="#8A7468"/></g>
+    <g id="d-comida"><circle cx="348" cy="99" r="17" fill="#A85A45"/><circle cx="376" cy="95" r="19" fill="#F9E2D3"/><circle cx="399" cy="101" r="14" fill="#6B4535"/><path d="M322 103h96c0 28-18 47-48 47s-48-19-48-47z" fill="#FBF6F1"/><path d="M400 103h18c0 28-18 47-48 47c20-6 30-22 30-47z" fill="#EADBCD"/></g>
+    <g id="d-tiempo"><path d="M477 107a15 15 0 0 1 0 28" fill="none" stroke="#6B4535" stroke-width="7"/><path d="M432 94h48v40q0 16-16 16h-16q-16 0-16-16z" fill="#6B4535"/><path d="M448 82q-7-9 0-18t0-18M464 82q-7-9 0-18t0-18" fill="none" stroke="#FBF6F1" stroke-width="4" stroke-linecap="round"/></g>
+  </svg>
+</section>
+<style>
+.zona{padding:clamp(24px,5vw,72px) clamp(20px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.barra{height:6px;border-radius:3px;background:var(--borde)}.barra i{display:block;height:100%;border-radius:3px;background:var(--choco);transition:width .3s}
+.paso{display:flex;justify-content:space-between;align-items:center;min-height:44px;color:var(--gris);font-size:15px}
+.zona h2{font-size:clamp(27px,3.4vw,38px)}
+.ops{display:grid;gap:12px}
+.ops button{min-height:60px;text-align:left;padding:14px 20px;border:2px solid var(--borde);border-radius:16px;background:#fff;cursor:pointer}
+.ops .on{border-color:var(--choco);background:var(--suave)}
+@media(hover:hover){.ops button:hover{border-color:var(--choco);background:var(--suave)}}
+textarea{font:inherit;font-size:16px;width:100%;min-height:120px;border:2px solid var(--borde);border-radius:16px;background:#fff;color:inherit;padding:14px 18px;resize:vertical}
+.nota{color:var(--gris);font-size:15px}
+.txt{background:none;border:0;min-height:44px;padding:0;text-decoration:underline;cursor:pointer}
+.accion{background:var(--suave);border-radius:16px;padding:18px 20px}
+form{display:grid;gap:14px;border-top:1px solid var(--borde);padding-top:22px}
+form h2{font-size:26px}
+.campo{display:grid;gap:5px;font-weight:600;font-size:15px}
+.campo input{min-height:48px;border:2px solid var(--borde);border-radius:12px;background:#fff;padding:8px 14px;font-size:16px;font-weight:400;width:100%}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+fieldset{border:0;padding:0;margin:0}legend{padding:0 0 6px;font-weight:600;font-size:15px}
+.rad{display:flex;flex-wrap:wrap;gap:4px 20px}.rad label,.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.chk{align-items:flex-start;padding-top:6px}
+input[type=radio],input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--choco);margin:0}
+.btn{min-height:54px;border:0;border-radius:27px;background:var(--choco);color:#fff;font-weight:700;padding:12px 28px;cursor:pointer}.btn:hover{background:var(--osc)}
+#ver{background:var(--choco);color:#fff;text-align:center;border:0;border-radius:30px}#ver:hover{background:var(--osc)}
+.demo{border:2px dashed #6B4535;border-radius:16px;padding:16px 20px;font-size:15px}.demo dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}.demo dt{font-weight:700}.demo dd{margin:0;overflow-wrap:anywhere}
+</style>
+<section class="zona">
+  <div id="quiz">
+    <div class="barra"><i id="prog" style="width:12%"></i></div>
+    <div class="paso"><span id="num">Pregunta 1 de 8</span><button class="txt" id="atras" hidden>Volver atrás</button></div>
+    <h2 id="preg" tabindex="-1" style="margin:10px 0 20px"></h2>
+    <div class="ops" id="ops"></div>
+    <div class="ops" id="libre" hidden><textarea id="texto" maxlength="300" aria-labelledby="preg" placeholder="Con tus palabras. Una frase vale."></textarea><p class="nota">Es opcional. Solo la leeré si al final me pides que te llame.</p><button type="button" class="btn" id="ver">Ver mi resultado</button></div>
+  </div>
+  <div id="res" hidden style="display:grid;gap:18px">
+    <div><p class="nota">Lo que más se parece a ti</p><h2 id="r-t" tabindex="-1"></h2></div><p id="r-p"></p><p id="r-c"></p>
+    <p class="accion"><strong>Esta semana, solo esto:</strong> <span id="r-a"></span></p>
+    <button class="txt" id="otra" style="justify-self:start">Repetir el test</button>
+    <iframe name="brevo_test" id="brevo_test" title="Envío del formulario" hidden></iframe>
+    <form id="f" method="POST" target="brevo_test" action="https://9b90e017.sibforms.com/serve/MUIFAHZF3AOJBa8ZsnIh5T5IOflvx5ON_I3sOHPp9rRyKsXDEtOWYQqrFi_w6JQcc-aMUbHFm4BJFtNXC8kjWj4X3FNx3PucsITwPuGlRngMHg_CAUyun-FizVYTTubeC3M9KSTPRO80k5syzVZevct4-kFf4YKj-aFCnz4fJaOPqD54W45j4a26RDN5aePEa5nZC9-bAxZYTdyRyA==">
+      <h2>¿Lo hablamos y lo adapto a tu vida?</h2>
+      <p>Déjame tu teléfono y te llamo. Unos 15 minutos, sin compromiso.</p>
+      <div class="dos"><label class="campo" for="nombre">Nombre<input id="nombre" name="NOMBRE" required autocomplete="given-name"></label>
+      <label class="campo" for="telefono">Teléfono<input id="telefono" name="TELEFONO" type="tel" required autocomplete="tel" pattern="[+0-9 ]{9,17}" title="Escribe un teléfono válido, solo números"></label></div>
+      <label class="campo" for="email">Email<input id="email" name="EMAIL" type="email" required autocomplete="email"></label>
+      <fieldset><legend>¿Cuándo te llamo?</legend><div class="rad">
+        <label><input type="radio" id="h1" name="HORARIO" value="Mañanas" required>Mañanas</label><label><input type="radio" id="h2" name="HORARIO" value="Tardes">Tardes</label><label><input type="radio" id="h3" name="HORARIO" value="Sábados">Sábados</label></div></fieldset>
+      <fieldset><legend>¿En qué punto estás?</legend><div class="rad">
+        <label><input type="radio" id="i1" name="INVERTIR" value="Sí" required>Quiero empezar ya</label><label><input type="radio" id="i2" name="INVERTIR" value="Informarme">Prefiero informarme primero</label></div></fieldset>
+      <div><label class="chk" for="llamar"><input type="checkbox" id="llamar" required><span>Quiero que Alicia me llame para comentar mi resultado y contarme sus packs.</span></label>
+      <label class="chk" for="priv"><input type="checkbox" id="priv" required><span>He leído y acepto la <a href="https://alicemolto.com/privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label></div>
+      <input type="hidden" name="PACK" value="No lo sé"><input type="hidden" name="OBSTACULO" id="obs">
+      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <input type="hidden" name="locale" value="es"><input type="hidden" name="html_type" value="simple">
+      <button class="btn" id="enviar">Quiero que me llames</button>
+    </form>
+    <div id="ok" hidden><h2 tabindex="-1" id="ok-t">Recibido</h2><p style="margin-top:8px">Te llamo en el horario que me has dicho. Mientras tanto, quédate con un solo hábito.</p></div>
+    <div class="demo" id="demo" hidden><strong>Vista previa: no se ha enviado nada.</strong> En tu web, esto te llegaría a Brevo:<dl id="datos"></dl></div>
+  </div>
+</section>
+</main>
+<script>
+{
+// Cada respuesta: [texto, perfil]. T todo o nada, U la última, I improvisa, R en reserva.
+const P=[
+['¿Cómo fue la última vez que lo dejaste?',[['Fallé un día y ya no volví','T'],['Surgió algo de casa o del trabajo','U'],['Se me fue olvidando','I'],['No podía con mi alma','R']]],
+['Decides que esta vez vas a cuidarte. ¿Qué haces el primer día?',[['Lo dejo para cuando termine con lo de los demás, y se me hace de noche','U'],['Quiero empezar, pero llego tan cansada que lo paso a mañana','R'],['Lo cambio todo de golpe: comida, ejercicio, agua y madrugar','T'],['Empiezo con lo primero que se me ocurre, sin saber qué toca mañana','I']]],
+['Te saltas un día. ¿Qué te dices?',[['«Mañana veo»','I'],['«Ya lo he estropeado»','T'],['«Es que no me da la vida»','R'],['«Normal, no tengo tiempo para mí»','U']]],
+['Te regalan una hora libre. ¿Qué haces?',[['Tumbarme','R'],['Se me va sin saber en qué','I'],['Algo para otra persona','U'],['Quiero aprovecharla tanto que me agobio','T']]],
+['¿Qué te da más rabia?',[['No ser constante','T'],['No saber por dónde empezar','I'],['Estar siempre la última','U'],['No tener energía','R']]],
+['¿Qué parte del día se te tuerce?',[['Cuando todos me necesitan','U'],['La que no sale perfecta','T'],['La noche: ya no puedo más','R'],['La que no tenía pensada','I']]],
+['Si dentro de tres meses siguieras, ¿qué notarías primero?',[['Que mi semana tiene orden','I'],['Que me levanto con ganas','R'],['Que ya no empiezo de cero','T'],['Que tengo mi rato','U']]],
+['¿Qué te gustaría que fuera distinto esta vez?',null]];
+// Perfil: [nombre, qué pasa, qué cambiar, acción, dibujo que se resalta]
+const R={
+T:['Todo o nada','Empiezas con muchísimas ganas y lo cambias todo a la vez. Mientras sale perfecto, vas lanzada. El primer día que fallas, sientes que ya no cuenta y lo sueltas.','No te falta voluntad: te sobran cambios. Lo tuyo es empezar por algo tan pequeño que puedas hacerlo también en un mal día.','deja una botella de agua a la vista y bebe de ella cada día. Nada más. Si un día fallas, sigues al siguiente, sin empezar de cero.','agua'],
+U:['La última de la lista','Llegas a todo y a todos. Lo tuyo lo dejas para cuando quede un hueco, y ese hueco casi nunca aparece.','No necesitas más tiempo libre, necesitas un rato con sitio fijo. Si depende de lo que sobre, se cae.','reserva diez minutos a la misma hora, avisa en casa de que son tuyos y no los cambies por un recado.','tiempo'],
+I:['La que improvisa','Ganas tienes. Lo que falta es saber qué toca hoy. Decides sobre la marcha y, cuando la semana se complica, lo tuyo se va olvidando.','No te hace falta un plan enorme. Te hace falta decidir antes, con calma, y no a las nueve de la noche.','el domingo decide tres cenas y qué dos días vas a salir a andar. Apúntalo donde lo veas.','comida'],
+R:['En reserva','Quieres cuidarte, pero llegas al final del día sin nada que gastar. Y cada plan nuevo te pide justo la energía que no tienes.','Empezar por entrenar más sería empezar la casa por el tejado. Primero, descanso. Lo demás va después.','elige una hora para dejar el móvil fuera de la cama y repítela cada noche.','sueno']};
+const $=i=>document.getElementById(i),REAL=/(^|\.)alicemolto\.com$/.test(location.hostname);
+let n=0,a=[],per='';
+const pinta=foco=>{
+  $('num').textContent=`Pregunta ${n+1} de ${P.length}`;$('prog').style.width=(n+1)/P.length*100+'%';$('atras').hidden=!n;
+  $('preg').textContent=P[n][0];const lib=!P[n][1];$('libre').hidden=!lib;$('ops').hidden=lib;
+  $('ops').innerHTML=(P[n][1]||[]).map((o,i)=>`<button type="button" data-i="${i}" class="${a[n]===i?'on':''}">${o[0]}</button>`).join('');
+  if(foco)$('preg').focus({preventScroll:true});
+};
+// Gana el perfil más repetido. Si hay empate, manda lo que respondió en la primera pregunta donde salga uno de los empatados.
+const elige=()=>{
+  const v=a.map((x,i)=>P[i][1][x][1]),c=k=>v.filter(x=>x===k).length,m=Math.max(...v.map(c));
+  return v.find(k=>c(k)===m);
+};
+const fin=()=>{
+  per=elige();const r=R[per];
+  $('r-t').textContent=r[0];$('r-p').textContent=r[1];$('r-c').textContent=r[2];$('r-a').textContent=r[3];
+  $('quiz').hidden=true;$('res').hidden=false;$('balda').classList.add('fin');$('d-'+r[4]).classList.add('si');
+  $('r-t').focus({preventScroll:true});$('res').scrollIntoView({block:'start'});
+};
+$('ops').onclick=e=>{const b=e.target.closest('button');if(!b)return;a[n]=+b.dataset.i;n++;pinta(1)};
+$('ver').onclick=fin;
+$('atras').onclick=()=>{n--;pinta(1)};
+$('otra').onclick=()=>{n=0;a=[];$('texto').value='';$('balda').classList.remove('fin');$('d-'+R[per][4]).classList.remove('si');$('res').hidden=true;$('quiz').hidden=false;$('f').hidden=false;$('ok').hidden=$('demo').hidden=true;$('enviar').disabled=false;$('enviar').textContent='Quiero que me llames';pinta(1)};
+const listo=()=>{$('f').hidden=true;$('ok').hidden=false;$('ok-t').focus()};
+$('f').onsubmit=e=>{
+  $('obs').value=`TEST: ${R[per][0]}. Quiere que sea distinto: ${$('texto').value.trim()||'(sin responder)'} | Acepta llamada comercial: sí (${new Date().toLocaleString('es-ES')}) | `+a.map((x,i)=>`${i+1}. ${P[i][1][x][0]}`).join(' | ');
+  if(!REAL){
+    e.preventDefault();
+    $('datos').replaceChildren(...[['Nombre','NOMBRE'],['Teléfono','TELEFONO'],['Email','EMAIL'],['Horario','HORARIO'],['Punto','INVERTIR'],['Test','OBSTACULO']].flatMap(([t,k])=>{const x=document.createElement('dt'),y=document.createElement('dd');x.textContent=t;y.textContent=new FormData($('f')).get(k);return[x,y]}));
+    $('demo').hidden=false;listo();return;
+  }
+  $('enviar').disabled=true;$('enviar').textContent='Enviando…';setTimeout(listo,1500);
+};
+pinta();
+}
+</script>
+</body>
+</html>
