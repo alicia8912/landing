@@ -420,17 +420,20 @@
 
   /* TEST */
   .test-sec{background:var(--melocoton)}
-  .test-sec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
-  .test-sec .texto{font-size:1.08rem}
-  .test-caja{background:var(--crema);border-radius:var(--radio);padding:30px;box-shadow:var(--sombra)}
+  .test-cab{text-align:center;max-width:820px;margin:0 auto 38px}
+  .test-cab h2{margin:0}
+  .test-cab .grande{display:block;font-size:clamp(3rem,7.5vw,4.6rem);line-height:1;letter-spacing:.04em;color:var(--choco)}
+  .test-cab .frase{display:block;font-size:clamp(1.6rem,3.8vw,2.5rem);line-height:1.18;margin-top:10px;text-wrap:balance}
+  .test-cab p{margin-top:16px;font-size:1.05rem}
+  .test-caja{max-width:760px;margin:0 auto;background:var(--crema);border-radius:var(--radio);padding:30px;box-shadow:var(--sombra)}
   .test-caja .num{color:var(--texto-suave);font-size:.92rem}
   .test-caja h3{font-size:1.6rem;margin:6px 0 18px}
-  .test-ops{display:grid;gap:12px}
+  .test-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .test-ops a{display:flex;align-items:center;min-height:58px;padding:12px 20px;border:2px solid #E4D6CC;border-radius:16px;background:var(--blanco);color:var(--texto);text-decoration:none}
   .test-ops a:focus-visible{outline:3px solid var(--terracota);outline-offset:2px}
   @media (hover:hover){.test-ops a:hover{border-color:var(--choco);background:var(--melocoton-suave)}}
   .hero .ir-test{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-  @media (max-width:880px){.test-sec .wrap{grid-template-columns:minmax(0,1fr);gap:26px}.test-caja{padding:24px 18px}}
+  @media (max-width:640px){.test-caja{padding:24px 18px}.test-ops{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -525,9 +528,9 @@
 <!-- ============ TEST ============ -->
 <section class="test-sec" id="test">
   <div class="wrap">
-    <div class="revela">
-      <h2>¿Por qué lo dejas siempre en la segunda semana?</h2>
-      <p class="texto">Ocho preguntas cortas. Al final sabrás qué te frena y por dónde empezar esta vez. Ves el resultado sin dejar ningún dato.</p>
+    <div class="test-cab revela">
+      <h2><span class="grande">TEST</span> <span class="frase">Responde a estas preguntas y sabrás el motivo por el que siempre lo dejas</span></h2>
+      <p>Son ocho, cortas. Ves el resultado al momento y sin dejar ningún dato.</p>
     </div>
     <div class="test-caja revela">
       <p class="num">Pregunta 1 de 8</p>
